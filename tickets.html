@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9TR | التذاكر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#050508; --panel:#0d1017; --panel-2:#141923; --border:#232b3b; --text:#f3f4f6; --muted:#9ca3af; --cyan:#22d3ee; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
+        body { background:var(--bg); color:var(--text); min-height:100vh; }
+        .nav { position:sticky; top:0; background:rgba(7,9,14,.86); border-bottom:1px solid var(--border); }
+        .nav-inner { max-width:1160px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
+        .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font-weight:900; }
+        .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; }
+        .nav-links { display:flex; gap:18px; }
+        .nav-links a { color:var(--muted); text-decoration:none; font-weight:700; }
+        .nav-links a.active, .nav-links a:hover { color:#fff; }
+        .btn { border:none; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; }
+        .btn-cyan { background:var(--cyan); color:#041018; }
+        .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
+        .container { max-width:1160px; margin:0 auto; padding:32px 20px 60px; }
+        .top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:24px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+        .t-card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; }
+        .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.82); display:none; align-items:center; justify-content:center; padding:16px; z-index:90; }
+        .backdrop.show { display:flex; }
+        .modal { width:100%; max-width:540px; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; max-height:90vh; overflow-y:auto; }
+        input, select, textarea { width:100%; background:#090c14; border:1px solid var(--border); color:#fff; border-radius:10px; padding:10px 12px; margin:6px 0 12px; outline:none; }
+        .thread { background:#080b12; border:1px solid var(--border); border-radius:12px; padding:12px; max-height:300px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+        .msg { padding:9px 12px; border-radius:10px; max-width:85%; font-size:.88rem; }
+        .user { background:#1e293b; align-self:flex-start; }
+        .admin { background:rgba(168,85,247,.25); align-self:flex-end; }
+    </style>
+</head>
+<body>
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="index.html" class="brand"><img src="9TR.png" alt="9TR"><span>9TR</span></a>
+        <div class="nav-links">
+            <a href="index.html">الأدوات</a>
+            <a href="tickets.html" class="active">التذاكر</a>
+            <a href="admin.html" id="navAdmin" style="display:none;">صفحة الأدمن</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="top-bar">
+        <div><h1>تذاكري — 9TR</h1><p style="color:var(--muted); font-size:.9rem;">تظهر تذاكرك فقط ولأدمن التذاكر.</p></div>
+        <button class="btn btn-cyan" id="openNew">+ تذكرة جديدة</button>
+    </div>
+    <div class="grid" id="myGrid"></div>
+</main>
+
+<div class="backdrop" id="newModal">
+    <div class="modal">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>فتح تذكرة</h3><button class="btn btn-dark" data-c="newModal">✕</button></div>
+        <form id="newForm">
+            <label>الأداة</label>
+            <select id="tTool"><option>Username Tool</option><option>Nuke Tool</option><option>Copy Tool</option></select>
+            <label>عنوان المشكلة</label>
+            <input id="tTitle" required>
+            <label>وصف المشكلة</label>
+            <textarea id="tDesc" required></textarea>
+            <button class="btn btn-cyan" style="width:100%;">إرسال</button>
+        </form>
+    </div>
+</div>
+
+<div class="backdrop" id="chatModal">
+    <div class="modal">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3 id="chatTitle">تذكرة</h3><button class="btn btn-dark" data-c="chatModal">✕</button></div>
+        <div class="thread" id="chatBox"></div>
+        <form id="replyForm" style="display:flex; gap:8px;">
+            <input id="replyInput" placeholder="اكتب ردك..." style="margin:0; flex:1;" required>
+            <button class="btn btn-cyan">إرسال</button>
+        </form>
+    </div>
+</div>
+
+<script src="shared-9tr.js"></script>
+<script>
+    const S9 = window.S9TR;
+    S9.guardAccess(false);
+    if (S9.isAdmin()) document.getElementById("navAdmin").style.display = "inline";
+    let activeId = null;
+
+    document.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.c).classList.remove("show")));
+    document.getElementById("openNew").addEventListener("click", () => document.getElementById("newModal").classList.add("show"));
+
+    function render() {
+        const st = S9.load();
+        const mine = st.tickets.filter(t => t.owner === S9.DEVICE_ID);
+        document.getElementById("myGrid").innerHTML = mine.length ? mine.map(t => `
+            <div class="t-card">
+                <strong>${S9.esc(t.id)}</strong> • <span style="color:var(--cyan);">${S9.esc(t.status)}</span>
+                <h3 style="margin:6px 0;">${S9.esc(t.title)}</h3>
+                <p style="color:var(--muted); font-size:.88rem; margin-bottom:12px;">${S9.esc(t.tool)}</p>
+                <button class="btn btn-dark" data-open="${S9.esc(t.id)}" style="width:100%;">فتح الشات</button>
+            </div>
+        `).join("") : `<p style="color:var(--muted);">لا توجد تذاكر.</p>`;
+    }
+
+    function openChat(id) {
+        const t = S9.load().tickets.find(x => x.id === id);
+        if (!t) return;
+        activeId = id;
+        document.getElementById("chatTitle").textContent = `${t.id} — ${t.title}`;
+        document.getElementById("chatBox").innerHTML = t.messages.map(m => `<div class="msg ${m.role}">${S9.esc(m.text)}</div>`).join("");
+        document.getElementById("chatModal").classList.add("show");
+    }
+
+    document.getElementById("newForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const st = S9.load();
+        const id = "9TR-" + Math.floor(1000 + Math.random() * 9000);
+        st.tickets.unshift({ id, owner: S9.DEVICE_ID, tool: tTool.value, title: tTitle.value.trim(), status: "مفتوحة", messages: [{ role: "user", text: tDesc.value.trim() }] });
+        S9.save(st);
+        S9.log("TICKET_OPEN", `${id} (${tTool.value})`);
+        e.target.reset();
+        document.getElementById("newModal").classList.remove("show");
+        render(); openChat(id);
+    });
+
+    document.getElementById("myGrid").addEventListener("click", e => { if (e.target.dataset.open) openChat(e.target.dataset.open); });
+    document.getElementById("replyForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const st = S9.load();
+        const t = st.tickets.find(x => x.id === activeId);
+        if (!t) return;
+        t.messages.push({ role: S9.isAdmin() ? "admin" : "user", text: replyInput.value.trim() });
+        S9.save(st);
+        replyInput.value = "";
+        openChat(activeId);
+    });
+
+    render();
+</script>
+</body>
+</html>

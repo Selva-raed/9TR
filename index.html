@@ -23,7 +23,6 @@
             background-image: radial-gradient(circle at top center, #1a1f24 0%, #050505 60%);
         }
 
-        /* شريط علوي لزر الدخول */
         .topbar {
             width: 100%;
             max-width: 1100px;
@@ -167,7 +166,6 @@
             background: #27272a;
         }
 
-        /* صندوق إبلاغ مشكلة */
         .issue-box {
             background: rgba(18, 18, 21, 0.9);
             border: 1px solid #27272a;
@@ -229,7 +227,6 @@
             margin-top: auto;
         }
 
-        /* Modals */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -410,7 +407,6 @@
         &copy; 2026 9TR — جميع الحقوق محفوظة
     </footer>
 
-    <!-- نافذة تسجيل الدخول -->
     <div class="modal-backdrop" id="loginModal">
         <div class="modal">
             <div class="modal-header">
@@ -425,7 +421,6 @@
         </div>
     </div>
 
-    <!-- لوحة الأدمن -->
     <div class="modal-backdrop" id="adminModal">
         <div class="modal wide">
             <div class="modal-header">
@@ -488,19 +483,23 @@
             webhook: ""
         };
 
+        function cloneDefaultData() {
+            return JSON.parse(JSON.stringify(defaultData));
+        }
+
         function loadData() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return structuredClone(defaultData);
+                if (!raw) return cloneDefaultData();
                 const parsed = JSON.parse(raw);
                 return {
-                    usage: { ...defaultData.usage, ...(parsed.usage || {}) },
+                    usage: Object.assign({}, defaultData.usage, parsed.usage || {}),
                     issues: Array.isArray(parsed.issues) ? parsed.issues : [],
                     logs: Array.isArray(parsed.logs) ? parsed.logs : [],
                     webhook: parsed.webhook || ""
                 };
-            } catch {
-                return structuredClone(defaultData);
+            } catch (_) {
+                return cloneDefaultData();
             }
         }
 
@@ -512,8 +511,8 @@
             const data = loadData();
             const entry = {
                 time: new Date().toISOString(),
-                type,
-                detail,
+                type: type,
+                detail: detail,
                 ua: navigator.userAgent.slice(0, 80)
             };
             data.logs.unshift(entry);
@@ -546,20 +545,25 @@
 
             const issuesEl = document.getElementById("issuesList");
             issuesEl.innerHTML = data.issues.length
-                ? data.issues.map(i => `<div class="log-item">[${i.time}] <b>${i.tool}</b>: ${escapeHtml(i.text)}</div>`).join("")
+                ? data.issues.map(i => `<div class="log-item">[${escapeHtml(i.time)}] <b>${escapeHtml(i.tool)}</b>: ${escapeHtml(i.text)}</div>`).join("")
                 : `<div class="log-item">لا توجد مشاكل مسجلة حالياً.</div>`;
 
             const logsEl = document.getElementById("logsList");
             logsEl.innerHTML = data.logs.length
-                ? data.logs.map(l => `<div class="log-item">[${l.time}] [${l.type}] ${escapeHtml(l.detail)}</div>`).join("")
+                ? data.logs.map(l => `<div class="log-item">[${escapeHtml(l.time)}] [${escapeHtml(l.type)}] ${escapeHtml(l.detail)}</div>`).join("")
                 : `<div class="log-item">لا توجد لوجات بعد.</div>`;
         }
 
         function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+            return String(str).replace(/[&<>"']/g, m => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[m]));
         }
 
-        // فتح / إغلاق النوافذ
         document.getElementById("openLoginBtn").addEventListener("click", () => {
             document.getElementById("loginError").textContent = "";
             document.getElementById("adminCodeInput").value = "";
@@ -572,7 +576,6 @@
             });
         });
 
-        // تسجيل الدخول
         document.getElementById("loginForm").addEventListener("submit", (e) => {
             e.preventDefault();
             const code = document.getElementById("adminCodeInput").value.trim();
@@ -587,7 +590,6 @@
             document.getElementById("adminModal").classList.add("show");
         });
 
-        // تتبع استخدام الأدوات
         document.querySelectorAll("[data-tool]").forEach(link => {
             link.addEventListener("click", () => {
                 const tool = link.dataset.tool;
@@ -598,7 +600,6 @@
             });
         });
 
-        // إرسال بلاغ مشكلة
         document.getElementById("issueForm").addEventListener("submit", (e) => {
             e.preventDefault();
             const tool = document.getElementById("issueTool").value;
@@ -614,7 +615,6 @@
             alert("تم إرسال البلاغ بنجاح.");
         });
 
-        // حفظ Webhook
         document.getElementById("saveWebhookBtn").addEventListener("click", () => {
             const data = loadData();
             data.webhook = document.getElementById("webhookInput").value.trim();
@@ -622,7 +622,6 @@
             alert("تم حفظ Webhook.");
         });
 
-        // تصدير JSON
         document.getElementById("exportJsonBtn").addEventListener("click", () => {
             const blob = new Blob([JSON.stringify(loadData(), null, 2)], { type: "application/json" });
             const url = URL.createObjectURL(blob);
@@ -633,10 +632,9 @@
             URL.revokeObjectURL(url);
         });
 
-        // تصفير البيانات
         document.getElementById("resetDataBtn").addEventListener("click", () => {
             const keepWebhook = loadData().webhook;
-            const fresh = structuredClone(defaultData);
+            const fresh = cloneDefaultData();
             fresh.webhook = keepWebhook;
             saveData(fresh);
             renderAdmin();

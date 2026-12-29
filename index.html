@@ -6,35 +6,33 @@
     <title>9TR | الأدوات</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        :root { --bg:#050508; --panel:#0c0d14; --panel-2:#141522; --border:rgba(168,85,247,.25); --purple:#a855f7; --cyan:#22d3ee; --gold:#f59e0b; --text:#f4f4f8; --muted:#9ca3af; }
+        :root { --bg:#050508; --panel:#0b0a12; --panel-2:#141122; --border:rgba(168,85,247,.34); --purple:#a855f7; --cyan:#22d3ee; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; }
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
-        body { background:var(--bg); color:var(--text); min-height:100vh; background-image:radial-gradient(circle at 80% 0%, rgba(168,85,247,.16), transparent 45%), radial-gradient(circle at 15% 20%, rgba(34,211,238,.08), transparent 38%); }
-        .nav { position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); background:rgba(7,8,13,.88); border-bottom:1px solid var(--border); }
-        .nav-inner { max-width:1180px; margin:0 auto; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+        body { background:var(--bg); color:var(--text); min-height:100vh; background-image:radial-gradient(circle at 80% 0%, rgba(168,85,247,.22), transparent 45%), radial-gradient(circle at 18% 20%, rgba(34,211,238,.12), transparent 40%); }
+        .nav { position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); background:rgba(5,5,8,.9); border-bottom:1px solid var(--border); }
+        .nav-inner { max-width:1180px; margin:0 auto; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; }
         .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font-weight:900; letter-spacing:1.5px; }
-        .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:1px solid var(--purple); }
-        .nav-links { display:flex; gap:18px; align-items:center; }
+        .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:1px solid var(--gold); }
+        .nav-links { display:flex; gap:18px; }
         .nav-links a { color:var(--muted); text-decoration:none; font-weight:700; }
         .nav-links a.active, .nav-links a:hover { color:var(--cyan); }
-        .btn { border:none; border-radius:10px; padding:10px 16px; font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
-        .btn-purple { background:linear-gradient(135deg,var(--purple),#7e22ce); color:#fff; }
-        .btn-cyan { background:linear-gradient(135deg,var(--cyan),#06b6d4); color:#051018; }
+        .btn { border:none; border-radius:10px; padding:10px 16px; font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+        .btn-purple { background:linear-gradient(135deg,var(--purple),#7e22ce); color:#fff; box-shadow:0 0 20px rgba(168,85,247,.25); }
+        .btn-cyan { background:linear-gradient(135deg,var(--cyan),#0891b2); color:#041018; }
+        .btn-gold { background:linear-gradient(135deg,var(--gold),#d97706); color:#090600; }
         .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
         .container { max-width:1180px; margin:0 auto; padding:32px 20px 64px; }
-        .hero { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:28px; margin-bottom:28px; }
-        .hero img { width:112px; height:112px; border-radius:50%; object-fit:cover; border:2px solid var(--purple); box-shadow:0 0 32px rgba(168,85,247,.25); }
+        .hero { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:28px; margin-bottom:26px; }
+        .hero img { width:112px; height:112px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); box-shadow:0 0 32px rgba(168,85,247,.32); }
         .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
         .card { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
-        .tag { direction:ltr; display:inline-block; background:var(--panel-2); border:1px solid var(--border); border-radius:999px; padding:4px 12px; font-size:.82rem; color:var(--cyan); margin-bottom:12px; }
+        .tag { display:inline-block; background:var(--panel-2); border:1px solid var(--border); border-radius:999px; padding:4px 12px; font-size:.8rem; color:var(--gold); margin-bottom:12px; font-weight:700; }
         .card h3 { font-size:1.35rem; margin-bottom:8px; }
         .card p { color:var(--muted); margin-bottom:18px; line-height:1.65; }
         .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.84); display:none; align-items:center; justify-content:center; padding:16px; z-index:90; }
         .backdrop.show { display:flex; }
-        .modal { width:100%; max-width:560px; background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:22px; max-height:92vh; overflow-y:auto; }
-        .field { margin-bottom:12px; }
-        .field label { display:block; font-size:.86rem; color:#cbd5e1; margin-bottom:5px; font-weight:700; }
-        input, textarea { width:100%; background:#080910; border:1px solid var(--border); color:#fff; border-radius:10px; padding:10px 12px; outline:none; }
-        pre { direction:ltr; text-align:left; background:#07080d; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:.8rem; overflow-x:auto; color:#a5f3fc; margin-top:8px; }
+        .modal { width:100%; max-width:420px; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; }
+        input { width:100%; background:#07060d; border:1px solid var(--border); color:#fff; border-radius:10px; padding:11px 12px; margin:10px 0; outline:none; }
     </style>
 </head>
 <body>
@@ -53,74 +51,37 @@
 <main class="container">
     <section class="hero">
         <div>
-            <h1 style="font-size:2.25rem; font-weight:900;">9TR Tools Hub</h1>
-            <p style="color:var(--muted); margin-top:6px;">النسخ واليوزر نيم بتوكن حساب — النيوك بتوكن بوت سريع.</p>
+            <h1 style="font-size:2.2rem; font-weight:900;">9TR Tools</h1>
+            <p style="color:var(--muted); margin-top:6px;">كل أداة في صفحة مستقلة مع بانل لوجات مباشر تحتها.</p>
         </div>
         <img src="9TR.png" alt="9TR">
     </section>
 
     <section class="grid">
         <article class="card">
-            <div><span class="tag"># cOpy-toOl • Account Token</span><h3>Copy Tool</h3><p>نسخ السيرفر والرومات والرتب والصلاحيات بسرعة عالية عبر توكن الحساب.</p></div>
-            <button class="btn btn-purple" data-use="copy">استخدام الأداة</button>
+            <div><span class="tag">Account Token • Permissions Clone</span><h3>Copy Tool</h3><p>نسخ السيرفر، الرومات، الرتب، والبرمشنات (Overwrites) مع لوجات حية.</p></div>
+            <a href="copy.html" class="btn btn-purple">استخدام الأداة</a>
         </article>
         <article class="card">
-            <div><span class="tag"># us·er·n·am·e-toOl • Account Token</span><h3>Username Tool</h3><p>فحص وتوليد أسماء المستخدمين عبر توكن الحساب.</p></div>
-            <button class="btn btn-purple" data-use="username">استخدام الأداة</button>
+            <div><span class="tag">Account Token • Generator & Checker</span><h3>Username Tool</h3><p>اختر عدد الأحرف (مثل 4)، توليد أسماء، وفحص المتاح منها مباشرة.</p></div>
+            <a href="username.html" class="btn btn-gold">استخدام الأداة</a>
         </article>
         <article class="card">
-            <div><span class="tag"># nu-ke-toOl • Bot Token</span><h3>Nuke Tool</h3><p>تنفيذ سريع لإدارة وتنظيف السيرفر عبر توكن البوت.</p></div>
-            <button class="btn btn-cyan" data-use="nuke">استخدام الأداة</button>
+            <div><span class="tag">Bot Token • Turbo Mode</span><h3>Nuke Tool</h3><p>تنفيذ سريع جداً عبر توكن البوت مع سجل لوجات مباشر.</p></div>
+            <a href="nuke.html" class="btn btn-cyan">استخدام الأداة</a>
         </article>
     </section>
 </main>
 
-<!-- Tool Runner Modal -->
-<div class="backdrop" id="toolModal">
-    <div class="modal">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <h3 id="toolModalTitle">استخدام الأداة</h3>
-            <button class="btn btn-dark" id="closeToolModal">✕</button>
-        </div>
-        <form id="toolRunForm">
-            <div class="field">
-                <label id="tokenLabel">توكن الحساب</label>
-                <input type="password" id="runToken" placeholder="الصق التوكن هنا" required>
-            </div>
-            <div id="copyFields">
-                <div class="field"><label>Source Server ID (READ ONLY)</label><input id="srcGuild" placeholder="123456789012345678"></div>
-                <div class="field"><label>Target Server ID (WILL BE WIPED)</label><input id="dstGuild" placeholder="123456789012345678"></div>
-            </div>
-            <div id="userFields" style="display:none;">
-                <div class="field"><label>قائمة الأسماء للفحص (مفصولة بفاصلة)</label><input id="userList" placeholder="raed_9tr, selva_x, tr9"></div>
-            </div>
-            <div id="nukeFields" style="display:none;">
-                <div class="field"><label>Target Server ID (Bot)</label><input id="nukeGuild" placeholder="123456789012345678"></div>
-                <div class="field"><label>اسم الرومات الجديدة بعد التنظيف</label><input id="nukeName" placeholder="9tr-fast"></div>
-            </div>
-            <button class="btn btn-cyan" style="width:100%;">توليد أمر التشغيل السريع</button>
-        </form>
-        <div id="cmdOutputWrap" style="display:none; margin-top:14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:.88rem;">شغّل هذا الأمر في Terminal بجانب <code>9tr_runner.py</code>:</strong>
-                <button class="btn btn-dark" id="copyCmdBtn" style="padding:5px 10px; font-size:.8rem;">نسخ الأمر</button>
-            </div>
-            <pre id="cmdOutput"></pre>
-            <button class="btn btn-purple" id="downloadPyBtn" style="width:100%; margin-top:8px;">تحميل 9tr_runner.py</button>
-        </div>
-    </div>
-</div>
-
-<!-- Admin Login Modal -->
 <div class="backdrop" id="loginModal">
-    <div class="modal" style="max-width:420px;">
+    <div class="modal">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h3>دخول الأدمن</h3>
             <button class="btn btn-dark" id="closeLogin">✕</button>
         </div>
         <form id="loginForm">
             <input type="password" id="adminCode" placeholder="9TR-SELVA-RAED-1000" required>
-            <div id="loginErr" style="color:#fca5a5; font-size:.86rem; min-height:20px; margin:8px 0;"></div>
+            <div id="loginErr" style="color:#fca5a5; font-size:.86rem; min-height:20px;"></div>
             <button class="btn btn-purple" style="width:100%;">دخول إلى صفحة الأدمن</button>
         </form>
     </div>
@@ -131,235 +92,9 @@
     const S9 = window.S9TR;
     S9.guardAccess(false);
     if (S9.isAdmin()) navAdmin.style.display = "inline";
-
-    let currentMode = "copy";
-
-    document.querySelectorAll("[data-use]").forEach(btn => {
-        btn.addEventListener("click", () => {
-            currentMode = btn.dataset.use;
-            toolModalTitle.textContent =
-                currentMode === "copy" ? "استخدام Copy Tool (توكن حساب)" :
-                currentMode === "username" ? "استخدام Username Tool (توكن حساب)" :
-                "استخدام Nuke Tool (توكن بوت)";
-            tokenLabel.textContent = currentMode === "nuke" ? "توكن البوت (Bot Token)" : "توكن الحساب (Account Token)";
-            copyFields.style.display = currentMode === "copy" ? "block" : "none";
-            userFields.style.display = currentMode === "username" ? "block" : "none";
-            nukeFields.style.display = currentMode === "nuke" ? "block" : "none";
-            cmdOutputWrap.style.display = "none";
-            toolModal.classList.add("show");
-        });
-    });
-
-    closeToolModal.addEventListener("click", () => toolModal.classList.remove("show"));
-
-    toolRunForm.addEventListener("submit", e => {
-        e.preventDefault();
-        const tok = runToken.value.trim();
-        const st = S9.load();
-        const key = currentMode === "copy" ? "Copy Tool" : currentMode === "username" ? "Username Tool" : "Nuke Tool";
-        st.usage[key] = (st.usage[key] || 0) + 1;
-        S9.save(st);
-        S9.log("TOOL_RUN", `${key} configured`);
-
-        let cmd = "";
-        if (currentMode === "copy") {
-            cmd = `python 9tr_runner.py copy --token "${tok}" --source "${srcGuild.value.trim()}" --target "${dstGuild.value.trim()}"`;
-        } else if (currentMode === "username") {
-            cmd = `python 9tr_runner.py username --token "${tok}" --names "${userList.value.trim()}"`;
-        } else {
-            cmd = `python 9tr_runner.py nuke --token "${tok}" --guild "${nukeGuild.value.trim()}" --name "${(nukeName.value.trim() || "9tr-fast")}"`;
-        }
-        cmdOutput.textContent = cmd;
-        cmdOutputWrap.style.display = "block";
-    });
-
-    copyCmdBtn.addEventListener("click", () => {
-        navigator.clipboard?.writeText(cmdOutput.textContent);
-        copyCmdBtn.textContent = "تم النسخ ✓";
-    });
-
-    downloadPyBtn.addEventListener("click", () => {
-        const pyCode = document.getElementById("runnerTemplate").textContent.trim();
-        const blob = new Blob([pyCode], { type: "text/x-python" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = "9tr_runner.py"; a.click();
-        URL.revokeObjectURL(url);
-    });
-
-    loginBtn.addEventListener("click", () => {
-        if (S9.isAdmin()) { location.href = "admin.html"; return; }
-        loginModal.classList.add("show");
-    });
+    loginBtn.addEventListener("click", () => { if (S9.isAdmin()) location.href = "admin.html"; else loginModal.classList.add("show"); });
     closeLogin.addEventListener("click", () => loginModal.classList.remove("show"));
-    loginForm.addEventListener("submit", e => {
-        e.preventDefault();
-        if (S9.loginAdmin(adminCode.value.trim())) location.href = "admin.html";
-        else loginErr.textContent = "كود الأدمن غير صحيح.";
-    });
-</script>
-
-<script id="runnerTemplate" type="text/plain">
-import argparse
-import asyncio
-import aiohttp
-import discord
-
-def clean_token(raw: str) -> str:
-    return raw.strip().strip('"').strip("'").strip()
-
-async def safe_call(coro_factory, label: str, retries: int = 4):
-    for attempt in range(1, retries + 1):
-        try:
-            return await coro_factory()
-        except discord.HTTPException as e:
-            if e.status == 429:
-                retry_after = getattr(e, "retry_after", 0.6)
-                await asyncio.sleep(min(float(retry_after or 0.6), 2.5))
-                continue
-            print(f"[ERR] {label}: HTTP {e.status}")
-            return None
-        except Exception as e:
-            print(f"[ERR] {label}: {e}")
-            return None
-    return None
-
-def clone_perms(perms: discord.Permissions) -> discord.Permissions:
-    try:
-        return discord.Permissions(perms.value)
-    except Exception:
-        return perms
-
-def map_overwrites(overwrites, guild_from, guild_to, role_map):
-    mapped = {}
-    for target, perm in overwrites.items():
-        if isinstance(target, discord.Role):
-            dst_role = guild_to.default_role if target == guild_from.default_role else (
-                role_map.get(target.id) or discord.utils.get(guild_to.roles, name=target.name)
-            )
-            if dst_role:
-                allow_p, deny_p = perm.pair()
-                mapped[dst_role] = discord.PermissionOverwrite.from_pair(clone_perms(allow_p), clone_perms(deny_p))
-    return mapped
-
-async def run_copy(token: str, source_id: int, target_id: int):
-    intents = discord.Intents.none()
-    intents.guilds = True
-    client = discord.Client(intents=intents)
-
-    @client.event
-    async def on_ready():
-        source = client.get_guild(source_id)
-        target = client.get_guild(target_id)
-        if not source or not target or source_id == target_id:
-            print("[ERR] Invalid guilds.")
-            await client.close()
-            return
-
-        # Fast parallel wipe
-        del_tasks = [safe_call(lambda c=c: c.delete(), f"DEL {c.name}") for c in target.channels]
-        await asyncio.gather(*del_tasks)
-        role_del = [safe_call(lambda r=r: r.delete(), f"DELR {r.name}") for r in target.roles if not r.is_default() and not r.managed]
-        await asyncio.gather(*role_del)
-
-        icon = await source.icon.read() if source.icon else None
-        await safe_call(lambda: target.edit(name=source.name, icon=icon), "SYNC INFO")
-
-        # Roles (fast semaphore)
-        sem = asyncio.Semaphore(4)
-        role_map = {}
-        roles = sorted([r for r in source.roles if not r.is_default() and not r.managed], key=lambda r: r.position)
-
-        async def make_role(r):
-            async with sem:
-                nr = await safe_call(lambda: target.create_role(name=r.name, permissions=clone_perms(r.permissions), colour=r.colour, hoist=r.hoist, mentionable=r.mentionable), f"ROLE {r.name}")
-                if nr:
-                    role_map[r.id] = nr
-
-        await asyncio.gather(*(make_role(r) for r in roles))
-
-        # Categories
-        cat_map = {}
-        for c in sorted(source.categories, key=lambda x: x.position):
-            nc = await safe_call(lambda: target.create_category(name=c.name, overwrites=map_overwrites(c.overwrites, source, target, role_map), position=c.position), f"CAT {c.name}")
-            if nc:
-                cat_map[c.id] = nc
-
-        # Text + Voice in parallel batches
-        ch_sem = asyncio.Semaphore(5)
-        ch_tasks = []
-        for c in sorted(source.text_channels, key=lambda x: x.position):
-            async def run_txt(ch=c):
-                async with ch_sem:
-                    await safe_call(lambda: target.create_text_channel(name=ch.name, category=cat_map.get(ch.category.id) if ch.category else None, overwrites=map_overwrites(ch.overwrites, source, target, role_map), position=ch.position, topic=ch.topic, slowmode_delay=ch.slowmode_delay, nsfw=ch.nsfw), f"TXT {ch.name}")
-            ch_tasks.append(run_txt())
-
-        for c in sorted(source.voice_channels, key=lambda x: x.position):
-            async def run_vc(ch=c):
-                async with ch_sem:
-                    br = min(ch.bitrate, getattr(target, "bitrate_limit", 96000))
-                    await safe_call(lambda: target.create_voice_channel(name=ch.name, category=cat_map.get(ch.category.id) if ch.category else None, overwrites=map_overwrites(ch.overwrites, source, target, role_map), position=ch.position, bitrate=br, user_limit=ch.user_limit), f"VC {ch.name}")
-            ch_tasks.append(run_vc())
-
-        await asyncio.gather(*ch_tasks)
-        print("[OK] Fast clone finished.")
-        await client.close()
-
-    await client.start(clean_token(token))
-
-async def run_username(token: str, names_csv: str):
-    names = [n.strip() for n in names_csv.split(",") if n.strip()]
-    headers = {"Authorization": clean_token(token), "Content-Type": "application/json"}
-    async with aiohttp.ClientSession(headers=headers) as sess:
-        for name in names:
-            async with sess.post("https://discord.com/api/v9/users/@me/pomelo-attempt", json={"username": name}) as resp:
-                data = await resp.json(content_type=None)
-                taken = data.get("taken")
-                print(f"[USR] {name}: {'TAKEN' if taken else 'CHECK/AVAILABLE'} ({resp.status})")
-            await asyncio.sleep(0.25)
-
-async def run_nuke(bot_token: str, guild_id: int, new_name: str):
-    intents = discord.Intents.guilds()
-    bot = discord.Client(intents=intents)
-
-    @bot.event
-    async def on_ready():
-        guild = bot.get_guild(guild_id)
-        if not guild:
-            print("[ERR] Bot not in guild.")
-            await bot.close()
-            return
-        await asyncio.gather(*(safe_call(lambda c=c: c.delete(), f"DEL {c.name}") for c in guild.channels))
-        await asyncio.gather(*(safe_call(lambda i=i: guild.create_text_channel(f"{new_name}-{i}"), f"MK {i}") for i in range(1, 16)))
-        print("[OK] Fast bot nuke finished.")
-        await bot.close()
-
-    await bot.start(clean_token(bot_token))
-
-def main():
-    p = argparse.ArgumentParser()
-    sub = p.add_subparsers(dest="mode", required=True)
-    c = sub.add_parser("copy")
-    c.add_argument("--token", required=True)
-    c.add_argument("--source", type=int, required=True)
-    c.add_argument("--target", type=int, required=True)
-    u = sub.add_parser("username")
-    u.add_argument("--token", required=True)
-    u.add_argument("--names", required=True)
-    n = sub.add_parser("nuke")
-    n.add_argument("--token", required=True)
-    n.add_argument("--guild", type=int, required=True)
-    n.add_argument("--name", default="9tr-fast")
-    args = p.parse_args()
-    if args.mode == "copy":
-        asyncio.run(run_copy(args.token, args.source, args.target))
-    elif args.mode == "username":
-        asyncio.run(run_username(args.token, args.names))
-    elif args.mode == "nuke":
-        asyncio.run(run_nuke(args.token, args.guild, args.name))
-
-if __name__ == "__main__":
-    main()
+    loginForm.addEventListener("submit", e => { e.preventDefault(); if (S9.loginAdmin(adminCode.value.trim())) location.href = "admin.html"; else loginErr.textContent = "الكود غير صحيح."; });
 </script>
 </body>
 </html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9TR | Copy Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#050508; --panel:#0b0a12; --panel-2:#141122; --border:rgba(168,85,247,.34); --purple:#a855f7; --cyan:#22d3ee; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
+        body { background:var(--bg); color:var(--text); min-height:100vh; }
+        .nav { background:#07060d; border-bottom:1px solid var(--border); padding:13px 20px; display:flex; justify-content:space-between; align-items:center; }
+        .nav a { color:var(--muted); text-decoration:none; font-weight:700; margin-left:14px; }
+        .nav a.active { color:var(--cyan); }
+        .wrap { max-width:1040px; margin:0 auto; padding:26px 20px 60px; }
+        .box { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:24px; margin-bottom:20px; }
+        .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+        label { display:block; font-size:.88rem; font-weight:700; margin-bottom:6px; color:#e9d5ff; }
+        input { width:100%; background:#07060d; border:1px solid var(--border); color:#fff; border-radius:10px; padding:11px 12px; outline:none; }
+        .btn { border:none; border-radius:10px; padding:11px 18px; font-weight:800; cursor:pointer; }
+        .btn-purple { background:linear-gradient(135deg,var(--purple),#7e22ce); color:#fff; }
+        .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
+        .log-panel { background:#06050b; border:1px solid rgba(34,211,238,.35); border-radius:18px; padding:18px; }
+        .log-stream { direction:ltr; text-align:left; font-family:monospace; font-size:.84rem; max-height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:5px; }
+        .ok { color:#34d399; } .err { color:#f87171; } .info { color:var(--cyan); } .gold { color:var(--gold); }
+    </style>
+</head>
+<body>
+<nav class="nav">
+    <strong style="color:var(--gold);">9TR Copy Tool</strong>
+    <div><a href="index.html">الرئيسية</a><a href="copy.html" class="active">Copy</a><a href="username.html">Username</a><a href="nuke.html">Nuke</a></div>
+</nav>
+
+<main class="wrap">
+    <section class="box">
+        <h1 style="margin-bottom:6px;">نسخ السيرفر والبرمشنات (Account Token)</h1>
+        <p style="color:var(--muted); margin-bottom:18px;">ينسخ الرتب، البرمشنات، الكاتيجوريات، والرومات مع سجل مباشر في البانل بالأسفل.</p>
+        <form id="copyForm">
+            <div class="grid2" style="margin-bottom:14px;">
+                <div><label>توكن الحساب (Account Token) *</label><input type="password" id="accToken" required></div>
+                <div><label>Proxy / Base URL (اختياري لتجاوز CORS)</label><input id="apiBase" placeholder="https://discord.com/api/v9"></div>
+                <div><label>Source Server ID *</label><input id="srcId" required></div>
+                <div><label>Target Server ID *</label><input id="dstId" required></div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-purple" id="startBtn">بدء النسخ والبرمشنات</button>
+                <button type="button" class="btn btn-dark" id="clearLog">مسح اللوجات</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="log-panel">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <strong style="color:var(--cyan);">بانل لوجات Copy Tool</strong>
+            <span id="statusTxt" style="color:var(--gold); font-size:.86rem;">جاهز</span>
+        </div>
+        <div class="log-stream" id="logStream"></div>
+    </section>
+</main>
+
+<script src="shared-9tr.js"></script>
+<script>
+    const S9 = window.S9TR;
+    S9.guardAccess(false);
+
+    function pushLog(cls, msg) {
+        const line = document.createElement("div");
+        line.className = cls;
+        line.textContent = `[${new Date().toLocaleTimeString("en-GB")}] ${msg}`;
+        logStream.appendChild(line);
+        logStream.scrollTop = logStream.scrollHeight;
+        S9.log("COPY_TOOL", msg);
+    }
+
+    async function api(base, token, method, path, body) {
+        const res = await fetch(`${base}${path}`, {
+            method,
+            headers: { "Authorization": token.trim(), "Content-Type": "application/json" },
+            body: body ? JSON.stringify(body) : undefined
+        });
+        if (res.status === 429) {
+            const j = await res.json().catch(() => ({}));
+            await new Promise(r => setTimeout(r, (j.retry_after || 1) * 1000));
+            return api(base, token, method, path, body);
+        }
+        return res;
+    }
+
+    clearLog.addEventListener("click", () => { logStream.innerHTML = ""; });
+
+    copyForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        const base = (apiBase.value.trim() || "https://discord.com/api/v9").replace(/\/+$/, "");
+        const token = accToken.value.trim();
+        const src = srcId.value.trim();
+        const dst = dstId.value.trim();
+        startBtn.disabled = true;
+        statusTxt.textContent = "جاري التنفيذ...";
+        pushLog("info", `Fetching source ${src} and target ${dst}...`);
+
+        try {
+            const [sGuildR, sRolesR, sChR, dRolesR, dChR] = await Promise.all([
+                api(base, token, "GET", `/guilds/${src}`),
+                api(base, token, "GET", `/guilds/${src}/roles`),
+                api(base, token, "GET", `/guilds/${src}/channels`),
+                api(base, token, "GET", `/guilds/${dst}/roles`),
+                api(base, token, "GET", `/guilds/${dst}/channels`)
+            ]);
+            if (!sGuildR.ok || !sRolesR.ok || !sChR.ok) {
+                throw new Error(`Read failed (${sGuildR.status}/${sRolesR.status}/${sChR.status}) - تحقق من التوكن أو CORS`);
+            }
+            const sGuild = await sGuildR.json();
+            const sRoles = (await sRolesR.json()).filter(r => r.id !== src && !r.managed).sort((a, b) => a.position - b.position);
+            const sChs = await sChR.json();
+            const dRoles = dRolesR.ok ? await dRolesR.json() : [];
+            const dChs = dChR.ok ? await dChR.json() : [];
+
+            pushLog("gold", `Wiping ${dChs.length} channels in target...`);
+            for (const c of dChs) { await api(base, token, "DELETE", `/channels/${c.id}`); }
+
+            const roleMap = {};
+            const everyoneSrc = (await sRolesR.clone().json()).find(r => r.id === src);
+            if (everyoneSrc) {
+                await api(base, token, "PATCH", `/guilds/${dst}/roles/${dst}`, { permissions: String(everyoneSrc.permissions) });
+                pushLog("ok", "Synced @everyone permissions");
+            }
+
+            pushLog("info", `Cloning ${sRoles.length} roles + permissions...`);
+            for (const r of sRoles) {
+                const cr = await api(base, token, "POST", `/guilds/${dst}/roles`, {
+                    name: r.name, permissions: String(r.permissions), color: r.color, hoist: r.hoist, mentionable: r.mentionable
+                });
+                if (cr.ok) {
+                    const nr = await cr.json();
+                    roleMap[r.id] = nr.id;
+                    pushLog("ok", `Role: ${r.name} (perms=${r.permissions})`);
+                } else {
+                    pushLog("err", `Role failed: ${r.name} (${cr.status})`);
+                }
+            }
+
+            const mapOverwrites = (ows = []) => ows.map(ow => {
+                if (ow.type === 0) {
+                    const targetId = ow.id === src ? dst : roleMap[ow.id];
+                    if (!targetId) return null;
+                    return { id: targetId, type: 0, allow: String(ow.allow), deny: String(ow.deny) };
+                }
+                return null;
+            }).filter(Boolean);
+
+            const catMap = {};
+            for (const cat of sChs.filter(c => c.type === 4).sort((a, b) => a.position - b.position)) {
+                const cc = await api(base, token, "POST", `/guilds/${dst}/channels`, {
+                    name: cat.name, type: 4, position: cat.position, permission_overwrites: mapOverwrites(cat.permission_overwrites)
+                });
+                if (cc.ok) { catMap[cat.id] = (await cc.json()).id; pushLog("ok", `Category: ${cat.name}`); }
+            }
+
+            for (const ch of sChs.filter(c => c.type !== 4).sort((a, b) => a.position - b.position)) {
+                const payload = {
+                    name: ch.name, type: ch.type, position: ch.position,
+                    parent_id: ch.parent_id ? catMap[ch.parent_id] : null,
+                    permission_overwrites: mapOverwrites(ch.permission_overwrites)
+                };
+                if (ch.type === 0) { payload.topic = ch.topic || ""; payload.rate_limit_per_user = ch.rate_limit_per_user || 0; payload.nsfw = !!ch.nsfw; }
+                if (ch.type === 2) { payload.bitrate = Math.min(ch.bitrate || 64000, 96000); payload.user_limit = ch.user_limit || 0; }
+                const res = await api(base, token, "POST", `/guilds/${dst}/channels`, payload);
+                pushLog(res.ok ? "ok" : "err", `Channel #${ch.name} (${res.status})`);
+            }
+
+            await api(base, token, "PATCH", `/guilds/${dst}`, { name: sGuild.name });
+            statusTxt.textContent = "اكتمل النسخ";
+            pushLog("ok", "Done.");
+        } catch (err) {
+            statusTxt.textContent = "فشل (راجع اللوج)";
+            pushLog("err", err.message);
+        } finally {
+            startBtn.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

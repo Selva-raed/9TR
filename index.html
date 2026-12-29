@@ -23,16 +23,41 @@
             background-image: radial-gradient(circle at top center, #1a1f24 0%, #050505 60%);
         }
 
+        /* شريط علوي لزر الدخول */
+        .topbar {
+            width: 100%;
+            max-width: 1100px;
+            padding: 18px 20px 0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .admin-login-btn {
+            background: rgba(24, 24, 27, 0.9);
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .admin-login-btn:hover {
+            border-color: #ffffff;
+            background: #27272a;
+        }
+
         .container {
             width: 100%;
-            max-width: 1000px;
-            padding: 40px 20px;
+            max-width: 1050px;
+            padding: 25px 20px 40px;
             text-align: center;
         }
 
-        /* الهيدر والشعار */
         .header {
-            margin-bottom: 50px;
+            margin-bottom: 45px;
         }
 
         .logo {
@@ -42,7 +67,7 @@
             object-fit: cover;
             border: 2px solid #ffffff30;
             box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .server-name {
@@ -59,19 +84,18 @@
             margin-top: 8px;
         }
 
-        /* شبكة الأدوات */
         .tools-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 25px;
-            margin-bottom: 50px;
+            margin-bottom: 35px;
         }
 
         .tool-card {
-            background: rgba(20, 20, 22, 0.8);
+            background: rgba(20, 20, 22, 0.85);
             border: 1px solid #27272a;
             border-radius: 16px;
-            padding: 30px 25px;
+            padding: 28px 24px;
             transition: all 0.3s ease;
             display: flex;
             flex-direction: column;
@@ -93,7 +117,7 @@
             padding: 4px 12px;
             border-radius: 20px;
             border: 1px solid #3f3f46;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             direction: ltr;
         }
 
@@ -101,26 +125,27 @@
             font-size: 1.5rem;
             font-weight: 800;
             color: #fff;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .tool-desc {
             color: #a1a1aa;
             font-size: 0.95rem;
             line-height: 1.6;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
         }
 
         .btn {
             display: inline-block;
             width: 100%;
-            padding: 12px 20px;
+            padding: 12px 18px;
             border-radius: 10px;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 1rem;
-            transition: 0.3s;
+            transition: 0.25s;
             cursor: pointer;
+            border: none;
         }
 
         .btn-primary {
@@ -130,10 +155,52 @@
 
         .btn-primary:hover {
             background-color: #d4d4d8;
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
         }
 
-        /* زر الدسكورد والفوتر */
+        .btn-ghost {
+            background: #18181b;
+            color: #e5e5e5;
+            border: 1px solid #3f3f46;
+        }
+
+        .btn-ghost:hover {
+            background: #27272a;
+        }
+
+        /* صندوق إبلاغ مشكلة */
+        .issue-box {
+            background: rgba(18, 18, 21, 0.9);
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: right;
+            margin-bottom: 35px;
+        }
+
+        .issue-box h3 {
+            margin-bottom: 14px;
+            font-size: 1.2rem;
+        }
+
+        .issue-row {
+            display: grid;
+            grid-template-columns: 220px 1fr auto;
+            gap: 12px;
+        }
+
+        input, select, textarea {
+            background: #0d0d10;
+            color: #fff;
+            border: 1px solid #3f3f46;
+            border-radius: 10px;
+            padding: 10px 12px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #ffffff;
+        }
+
         .discord-btn {
             display: inline-block;
             background: #18181b;
@@ -144,7 +211,7 @@
             text-decoration: none;
             font-weight: 600;
             transition: 0.3s;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
         }
 
         .discord-btn:hover {
@@ -161,55 +228,181 @@
             text-align: center;
             margin-top: auto;
         }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 999;
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 440px;
+            background: #111114;
+            border: 1px solid #3f3f46;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: right;
+        }
+
+        .modal.wide {
+            max-width: 920px;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .close-btn {
+            background: #27272a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #18181d;
+            border: 1px solid #2f2f38;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .admin-section {
+            margin-top: 20px;
+        }
+
+        .admin-section h4 {
+            margin-bottom: 10px;
+            color: #e4e4e7;
+        }
+
+        .log-list {
+            background: #09090b;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 12px;
+            max-height: 240px;
+            overflow-y: auto;
+            font-family: monospace;
+            direction: ltr;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        .log-item {
+            padding: 6px 4px;
+            border-bottom: 1px solid #18181b;
+            color: #d4d4d8;
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .msg-error {
+            color: #f87171;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            min-height: 20px;
+        }
+
+        @media (max-width: 720px) {
+            .issue-row {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
 
+    <div class="topbar">
+        <button class="admin-login-btn" id="openLoginBtn">دخول</button>
+    </div>
+
     <div class="container">
-        <!-- الهيدر -->
         <header class="header">
             <img src="9TR.png" alt="9TR Logo" class="logo">
             <h1 class="server-name">9TR</h1>
             <p class="subtitle">الموقع الرسمي لأدوات سيرفر 9TR — اختر الأداة التي تريدها</p>
         </header>
 
-        <!-- قسم الأدوات -->
         <section class="tools-grid">
-            <!-- الأداة 1: Username Tool -->
             <div class="tool-card">
                 <div>
                     <span class="tool-tag"># us·er·n·am·e-toOl</span>
                     <h2 class="tool-title">Username Tool</h2>
-                    <p class="tool-desc">أداة فحص وتوليد أسماء المستخدمين (Usernames) بسرعة وسهولة للعثور على اليوزرات المتاحة.</p>
+                    <p class="tool-desc">أداة فحص وتوليد أسماء المستخدمين بسرعة للعثور على اليوزرات المتاحة.</p>
                 </div>
-                <!-- ضع رابط التحميل مكان # -->
-                <a href="#" class="btn btn-primary">تحميل / عرض الأداة</a>
+                <a href="#" class="btn btn-primary" data-tool="Username Tool">تحميل / عرض الأداة</a>
             </div>
 
-            <!-- الأداة 2: Nuke Tool -->
             <div class="tool-card">
                 <div>
                     <span class="tool-tag"># nu-ke-toOl</span>
                     <h2 class="tool-title">Nuke Tool</h2>
-                    <p class="tool-desc">أداة إدارة وتنظيف السيرفرات بسرعة عالية (تأكد من وضع رابط الأداة الخاصة بسيرفرك هنا).</p>
+                    <p class="tool-desc">أداة إدارة وتنظيف السيرفرات بسرعة عالية (ضع رابط التحميل الخاص بسيرفرك).</p>
                 </div>
-                <!-- ضع رابط التحميل مكان # -->
-                <a href="#" class="btn btn-primary">تحميل / عرض الأداة</a>
+                <a href="#" class="btn btn-primary" data-tool="Nuke Tool">تحميل / عرض الأداة</a>
             </div>
 
-            <!-- الأداة 3: Copy Tool -->
             <div class="tool-card">
                 <div>
                     <span class="tool-tag"># cOpy-toOl</span>
                     <h2 class="tool-title">Copy Tool</h2>
-                    <p class="tool-desc">أداة نسخ إعدادات، رتب، ورومات السيرفرات بشكل مرتب وسريع خلال ثوانٍ.</p>
+                    <p class="tool-desc">أداة نسخ إعدادات، رتب، ورومات السيرفرات بشكل مرتب وسريع.</p>
                 </div>
-                <!-- ضع رابط التحميل مكان # -->
-                <a href="#" class="btn btn-primary">تحميل / عرض الأداة</a>
+                <a href="#" class="btn btn-primary" data-tool="Copy Tool">تحميل / عرض الأداة</a>
             </div>
         </section>
 
-        <!-- رابط الدسكورد -->
+        <section class="issue-box">
+            <h3>واجهتك مشكلة في أداة؟ أرسل بلاغاً</h3>
+            <form id="issueForm" class="issue-row">
+                <select id="issueTool" required>
+                    <option value="Username Tool">Username Tool</option>
+                    <option value="Nuke Tool">Nuke Tool</option>
+                    <option value="Copy Tool">Copy Tool</option>
+                </select>
+                <input type="text" id="issueText" placeholder="اكتب المشكلة باختصار (مثلاً: Rate limit أو خطأ توكن)..." required>
+                <button type="submit" class="btn btn-ghost">إرسال</button>
+            </form>
+        </section>
+
         <a href="https://discord.gg/رابط-سيرفرك" target="_blank" class="discord-btn">انضم إلى سيرفر الدسكورد</a>
     </div>
 
@@ -217,5 +410,237 @@
         &copy; 2026 9TR — جميع الحقوق محفوظة
     </footer>
 
+    <!-- نافذة تسجيل الدخول -->
+    <div class="modal-backdrop" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>دخول الأدمن</h3>
+                <button class="close-btn" data-close="loginModal">✕</button>
+            </div>
+            <form id="loginForm">
+                <input type="password" id="adminCodeInput" placeholder="أدخل كود الأدمن" style="width:100%;" required>
+                <div class="msg-error" id="loginError"></div>
+                <button type="submit" class="btn btn-primary" style="margin-top:10px;">تأكيد الدخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- لوحة الأدمن -->
+    <div class="modal-backdrop" id="adminModal">
+        <div class="modal wide">
+            <div class="modal-header">
+                <h3>لوحة تحكم الأدمن — 9TR</h3>
+                <button class="close-btn" data-close="adminModal">✕</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div>Username Tool</div>
+                    <div class="stat-num" id="countUsername">0</div>
+                </div>
+                <div class="stat-card">
+                    <div>Nuke Tool</div>
+                    <div class="stat-num" id="countNuke">0</div>
+                </div>
+                <div class="stat-card">
+                    <div>Copy Tool</div>
+                    <div class="stat-num" id="countCopy">0</div>
+                </div>
+                <div class="stat-card">
+                    <div>عدد المشاكل</div>
+                    <div class="stat-num" id="countIssues">0</div>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h4>المشاكل التي واجهها المستخدمون</h4>
+                <div class="log-list" id="issuesList"></div>
+            </div>
+
+            <div class="admin-section">
+                <h4>اللوجات الكاملة (Logs)</h4>
+                <div class="log-list" id="logsList"></div>
+            </div>
+
+            <div class="admin-section">
+                <h4>ربط Webhook (اختياري لإرسال اللوجات الحية لدسكورد)</h4>
+                <div style="display:flex; gap:10px;">
+                    <input type="url" id="webhookInput" placeholder="https://discord.com/api/webhooks/..." style="flex:1;">
+                    <button class="btn btn-ghost" id="saveWebhookBtn" style="width:auto;">حفظ</button>
+                </div>
+            </div>
+
+            <div class="admin-actions">
+                <button class="btn btn-primary" id="exportJsonBtn" style="width:auto;">تصدير JSON</button>
+                <button class="btn btn-ghost" id="resetDataBtn" style="width:auto;">تصفير البيانات</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_CODE = "9TR-SELVA-RAED-1000";
+        const STORAGE_KEY = "9TR_ADMIN_DATA_V1";
+
+        const defaultData = {
+            usage: { "Username Tool": 0, "Nuke Tool": 0, "Copy Tool": 0 },
+            issues: [],
+            logs: [],
+            webhook: ""
+        };
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(defaultData);
+                const parsed = JSON.parse(raw);
+                return {
+                    usage: { ...defaultData.usage, ...(parsed.usage || {}) },
+                    issues: Array.isArray(parsed.issues) ? parsed.issues : [],
+                    logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+                    webhook: parsed.webhook || ""
+                };
+            } catch {
+                return structuredClone(defaultData);
+            }
+        }
+
+        function saveData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function addLog(type, detail) {
+            const data = loadData();
+            const entry = {
+                time: new Date().toISOString(),
+                type,
+                detail,
+                ua: navigator.userAgent.slice(0, 80)
+            };
+            data.logs.unshift(entry);
+            data.logs = data.logs.slice(0, 200);
+            saveData(data);
+            sendWebhook(entry);
+        }
+
+        async function sendWebhook(entry) {
+            const data = loadData();
+            if (!data.webhook) return;
+            try {
+                await fetch(data.webhook, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        content: `**[9TR LOG | ${entry.type}]** ${entry.detail} — \`${entry.time}\``
+                    })
+                });
+            } catch (_) {}
+        }
+
+        function renderAdmin() {
+            const data = loadData();
+            document.getElementById("countUsername").textContent = data.usage["Username Tool"] || 0;
+            document.getElementById("countNuke").textContent = data.usage["Nuke Tool"] || 0;
+            document.getElementById("countCopy").textContent = data.usage["Copy Tool"] || 0;
+            document.getElementById("countIssues").textContent = data.issues.length;
+            document.getElementById("webhookInput").value = data.webhook || "";
+
+            const issuesEl = document.getElementById("issuesList");
+            issuesEl.innerHTML = data.issues.length
+                ? data.issues.map(i => `<div class="log-item">[${i.time}] <b>${i.tool}</b>: ${escapeHtml(i.text)}</div>`).join("")
+                : `<div class="log-item">لا توجد مشاكل مسجلة حالياً.</div>`;
+
+            const logsEl = document.getElementById("logsList");
+            logsEl.innerHTML = data.logs.length
+                ? data.logs.map(l => `<div class="log-item">[${l.time}] [${l.type}] ${escapeHtml(l.detail)}</div>`).join("")
+                : `<div class="log-item">لا توجد لوجات بعد.</div>`;
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+        }
+
+        // فتح / إغلاق النوافذ
+        document.getElementById("openLoginBtn").addEventListener("click", () => {
+            document.getElementById("loginError").textContent = "";
+            document.getElementById("adminCodeInput").value = "";
+            document.getElementById("loginModal").classList.add("show");
+        });
+
+        document.querySelectorAll("[data-close]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.getElementById(btn.dataset.close).classList.remove("show");
+            });
+        });
+
+        // تسجيل الدخول
+        document.getElementById("loginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const code = document.getElementById("adminCodeInput").value.trim();
+            if (code !== ADMIN_CODE) {
+                document.getElementById("loginError").textContent = "الكود غير صحيح.";
+                addLog("AUTH_FAIL", "محاولة دخول فاشلة للوحة الأدمن");
+                return;
+            }
+            document.getElementById("loginModal").classList.remove("show");
+            addLog("AUTH_OK", "تم تسجيل دخول الأدمن");
+            renderAdmin();
+            document.getElementById("adminModal").classList.add("show");
+        });
+
+        // تتبع استخدام الأدوات
+        document.querySelectorAll("[data-tool]").forEach(link => {
+            link.addEventListener("click", () => {
+                const tool = link.dataset.tool;
+                const data = loadData();
+                data.usage[tool] = (data.usage[tool] || 0) + 1;
+                saveData(data);
+                addLog("TOOL_CLICK", `استخدام ${tool} (الإجمالي: ${data.usage[tool]})`);
+            });
+        });
+
+        // إرسال بلاغ مشكلة
+        document.getElementById("issueForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const tool = document.getElementById("issueTool").value;
+            const text = document.getElementById("issueText").value.trim();
+            if (!text) return;
+
+            const data = loadData();
+            const time = new Date().toLocaleString("ar-JO");
+            data.issues.unshift({ tool, text, time });
+            saveData(data);
+            addLog("ISSUE", `${tool}: ${text}`);
+            document.getElementById("issueText").value = "";
+            alert("تم إرسال البلاغ بنجاح.");
+        });
+
+        // حفظ Webhook
+        document.getElementById("saveWebhookBtn").addEventListener("click", () => {
+            const data = loadData();
+            data.webhook = document.getElementById("webhookInput").value.trim();
+            saveData(data);
+            alert("تم حفظ Webhook.");
+        });
+
+        // تصدير JSON
+        document.getElementById("exportJsonBtn").addEventListener("click", () => {
+            const blob = new Blob([JSON.stringify(loadData(), null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "9tr-admin-logs.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // تصفير البيانات
+        document.getElementById("resetDataBtn").addEventListener("click", () => {
+            const keepWebhook = loadData().webhook;
+            const fresh = structuredClone(defaultData);
+            fresh.webhook = keepWebhook;
+            saveData(fresh);
+            renderAdmin();
+        });
+    </script>
 </body>
 </html>

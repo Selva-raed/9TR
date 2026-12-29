@@ -3,89 +3,190 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9TR | صفحة الأدمن</title>
+    <title>9TR | لوحة الأدمن</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        :root { --bg:#050508; --panel:#0d1017; --panel-2:#141923; --border:#232b3b; --text:#f3f4f6; --muted:#9ca3af; --cyan:#22d3ee; }
-        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
-        body { background:var(--bg); color:var(--text); min-height:100vh; }
-        .nav { background:#07090e; border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; }
-        .container { max-width:1200px; margin:0 auto; padding:28px 20px 60px; }
-        .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
-        .tab { background:var(--panel-2); color:#fff; border:1px solid var(--border); border-radius:10px; padding:9px 14px; cursor:pointer; font-weight:700; }
-        .tab.active { background:#fff; color:#050508; }
-        .pane { display:none; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; }
-        .pane.active { display:block; }
-        table { width:100%; border-collapse:collapse; font-size:.88rem; }
-        th, td { padding:10px; border-bottom:1px solid var(--border); text-align:right; }
-        .btn { border:none; border-radius:8px; padding:7px 12px; font-weight:700; cursor:pointer; }
-        .btn-danger { background:#ef4444; color:#fff; }
-        .btn-ok { background:#22c55e; color:#050508; }
-        .btn-cyan { background:var(--cyan); color:#041018; }
-        input { background:#090c14; border:1px solid var(--border); color:#fff; border-radius:8px; padding:9px 12px; }
-        .logs { direction:ltr; text-align:left; font-family:monospace; background:#07080b; padding:14px; border-radius:12px; max-height:360px; overflow:auto; }
+        :root {
+            --bg: #050508; --surface: #0c0d14; --surface-2: #141522;
+            --border: rgba(168, 85, 247, 0.22); --purple: #a855f7; --cyan: #22d3ee; --gold: #f59e0b;
+            --text: #f4f4f8; --muted: #9ca3af;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; }
+        .topbar { background: #07080d; border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 900; }
+        .brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--purple); }
+        .shell { max-width: 1360px; margin: 0 auto; padding: 22px 20px 56px; display: grid; grid-template-columns: 260px 1fr; gap: 20px; }
+        .side { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 6px; height: fit-content; }
+        .nav-btn { width: 100%; background: transparent; color: var(--text); border: 1px solid transparent; border-radius: 11px; padding: 12px 14px; text-align: right; font-weight: 800; cursor: pointer; }
+        .nav-btn.active, .nav-btn:hover { background: var(--surface-2); border-color: var(--border); color: var(--cyan); }
+        .pane { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
+        .pane.active { display: block; }
+        .t-layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; min-height: 540px; }
+        .t-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px; cursor: pointer; }
+        .t-card.active { border-color: var(--cyan); }
+        .chat-box { background: #080910; border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; min-height: 520px; }
+        .msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; max-height: 410px; margin-bottom: 12px; }
+        .msg { max-width: 78%; padding: 10px 13px; border-radius: 12px; font-size: 0.9rem; }
+        .msg.user { background: rgba(168, 85, 247, 0.3); align-self: flex-start; }
+        .msg.admin { background: var(--surface-2); border: 1px solid rgba(34, 211, 238, 0.35); align-self: flex-end; }
+        .msg img { display: block; max-width: 220px; border-radius: 8px; margin-top: 6px; }
+        .btn { border: none; border-radius: 9px; padding: 8px 13px; font-weight: 800; cursor: pointer; }
+        .btn-cyan { background: var(--cyan); color: #051018; }
+        .btn-purple { background: var(--purple); color: #fff; }
+        .btn-danger { background: #ef4444; color: #fff; }
+        .btn-ok { background: #22c55e; color: #051018; }
+        input, textarea { background: #090a11; border: 1px solid var(--border); color: #fff; border-radius: 9px; padding: 9px 12px; outline: none; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: right; }
+        .logs { direction: ltr; text-align: left; font-family: monospace; background: #07080d; padding: 14px; border-radius: 12px; max-height: 380px; overflow: auto; }
+        @media (max-width: 960px) { .shell, .t-layout { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-<nav class="nav">
-    <strong>9TR Admin Page</strong>
+<header class="topbar">
+    <a href="index.html" class="brand"><img src="9TR.png" alt="9TR"><span>9TR Admin Panel</span></a>
     <div style="display:flex; gap:14px;">
-        <a href="index.html" style="color:#9ca3af; text-decoration:none;">الأدوات</a>
-        <a href="tickets.html" style="color:#9ca3af; text-decoration:none;">التذاكر</a>
+        <a href="index.html" style="color:var(--muted); text-decoration:none;">الأدوات</a>
+        <a href="tickets.html" style="color:var(--muted); text-decoration:none;">تذاكري</a>
     </div>
-</nav>
+</header>
 
-<main class="container">
-    <div class="tabs">
-        <button class="tab active" data-p="pTickets">بانل التذاكر</button>
-        <button class="tab" data-p="pAdmins">الأدمن المحفوظون</button>
-        <button class="tab" data-p="pBans">الحظر</button>
-        <button class="tab" data-p="pLogs">اللوجات</button>
-        <button class="tab" data-p="pHook">Webhook</button>
+<main class="shell">
+    <aside class="side">
+        <button class="nav-btn active" data-pane="pTickets">🎫 التذاكر (#500+)</button>
+        <button class="nav-btn" data-pane="pAnn">📢 الإعلانات</button>
+        <button class="nav-btn" data-pane="pAdmins">🛡️ الأدمن المحفوظون</button>
+        <button class="nav-btn" data-pane="pBans">🚫 الحظر</button>
+        <button class="nav-btn" data-pane="pLogs">📜 اللوجات</button>
+        <button class="nav-btn" data-pane="pHook">🔗 Webhook</button>
+    </aside>
+
+    <div>
+        <section class="pane active" id="pTickets">
+            <div class="t-layout">
+                <div id="admTicketList"></div>
+                <div class="chat-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                        <strong id="admTitle">اختر تذكرة</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn btn-purple" id="admToggle" style="display:none;">إغلاق / فتح</button>
+                            <button class="btn btn-danger" id="admBan" style="display:none;">حظر صاحبه</button>
+                        </div>
+                    </div>
+                    <div class="msgs" id="admMsgs"></div>
+                    <form id="admReplyForm" style="display:none; gap:8px;">
+                        <input id="admReplyInput" placeholder="اكتب رد الأدمن..." style="flex:1;" required>
+                        <button class="btn btn-cyan">إرسال</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="pane" id="pAnn">
+            <h3 style="margin-bottom:12px;">نشر إعلان جديد</h3>
+            <div style="display:grid; gap:10px; margin-bottom:18px;">
+                <input id="annTitle" placeholder="عنوان الإعلان">
+                <textarea id="annBody" placeholder="نص الإعلان..." style="min-height:90px;"></textarea>
+                <button class="btn btn-purple" id="addAnnBtn" style="width:fit-content;">نشر</button>
+            </div>
+            <div id="admAnnList"></div>
+        </section>
+
+        <section class="pane" id="pAdmins"><table><thead><tr><th>Device ID</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="aBody"></tbody></table></section>
+
+        <section class="pane" id="pBans">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                <input id="banId" placeholder="Device ID" style="flex:1;">
+                <input id="banReason" placeholder="السبب" style="flex:1;">
+                <button class="btn btn-danger" id="addBanBtn">حظر</button>
+            </div>
+            <table><thead><tr><th>Device ID</th><th>السبب</th><th>إجراء</th></tr></thead><tbody id="bBody"></tbody></table>
+        </section>
+
+        <section class="pane" id="pLogs"><div class="logs" id="logsBox"></div></section>
+
+        <section class="pane" id="pHook">
+            <input id="whUrl" placeholder="https://discord.com/api/webhooks/..." style="width:100%; margin-bottom:10px;">
+            <button class="btn btn-cyan" id="saveWhBtn">حفظ Webhook</button>
+        </section>
     </div>
-
-    <section class="pane active" id="pTickets"><table><thead><tr><th>التذكرة</th><th>Device</th><th>الأداة</th><th>العنوان</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="tBody"></tbody></table></section>
-    <section class="pane" id="pAdmins"><table><thead><tr><th>Device ID</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="aBody"></tbody></table></section>
-    <section class="pane" id="pBans">
-        <div style="display:flex; gap:8px; margin-bottom:12px;"><input id="banId" placeholder="Device ID"><input id="banReason" placeholder="السبب"><button class="btn btn-danger" id="addBan">حظر</button></div>
-        <table><thead><tr><th>Device ID</th><th>السبب</th><th>إجراء</th></tr></thead><tbody id="bBody"></tbody></table>
-    </section>
-    <section class="pane" id="pLogs"><div class="logs" id="logsBox"></div></section>
-    <section class="pane" id="pHook">
-        <input id="whUrl" placeholder="https://discord.com/api/webhooks/..." style="width:100%; margin-bottom:10px;">
-        <button class="btn btn-cyan" id="saveWh">حفظ</button>
-    </section>
 </main>
 
 <script src="shared-9tr.js"></script>
 <script>
     const S9 = window.S9TR;
     S9.guardAccess(true);
+    let activeId = null;
 
-    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
         document.querySelectorAll(".pane").forEach(x => x.classList.remove("active"));
-        t.classList.add("active");
-        document.getElementById(t.dataset.p).classList.add("active");
+        b.classList.add("active");
+        document.getElementById(b.dataset.pane).classList.add("active");
     }));
 
     function render() {
         const st = S9.load();
-        tBody.innerHTML = st.tickets.map(t => `<tr><td>${S9.esc(t.id)}</td><td style="direction:ltr;">${S9.esc(t.owner)}</td><td>${S9.esc(t.tool)}</td><td>${S9.esc(t.title)}</td><td>
-            <select data-st="${S9.esc(t.id)}"><option ${t.status==="مفتوحة"?"selected":""}>مفتوحة</option><option ${t.status==="قيد المعالجة"?"selected":""}>قيد المعالجة</option><option ${t.status==="محلولة"?"selected":""}>محلولة</option></select>
-        </td><td><button class="btn btn-danger" data-ban="${S9.esc(t.owner)}">حظر</button> <button class="btn btn-cyan" data-del="${S9.esc(t.id)}">حذف</button></td></tr>`).join("");
+        if (!activeId && st.tickets.length) activeId = st.tickets[0].id;
 
-        aBody.innerHTML = st.admins.map(a => `<tr><td style="direction:ltr;">${S9.esc(a.id)}</td><td>${a.active!==false?"مفعل":"محذوف"}</td><td>${a.active!==false?`<button class="btn btn-danger" data-rem="${S9.esc(a.id)}">حذف</button>`:`<button class="btn btn-ok" data-res="${S9.esc(a.id)}">إرجاع</button>`}</td></tr>`).join("");
+        admTicketList.innerHTML = st.tickets.length ? st.tickets.map(t => `
+            <div class="t-card ${t.id === activeId ? "active" : ""}" data-tid="${t.id}">
+                <div style="display:flex; justify-content:space-between;"><strong>#${t.num}</strong><span style="color:var(--gold);">${t.closed ? "مغلقة" : "مفتوحة"}</span></div>
+                <div style="font-weight:800;">${S9.esc(t.title)}</div>
+                <div style="color:var(--muted); font-size:0.78rem; direction:ltr; text-align:right;">${S9.esc(t.owner)}</div>
+            </div>
+        `).join("") : `<div style="color:var(--muted);">لا توجد تذاكر.</div>`;
+
+        const cur = st.tickets.find(t => t.id === activeId);
+        if (cur) {
+            admTitle.textContent = `#${cur.num} — ${cur.title} (${cur.tool})`;
+            admToggle.style.display = admBan.style.display = "inline-block";
+            admToggle.textContent = cur.closed ? "🔓 إعادة فتح التذكرة" : "🔒 إغلاق التذكرة";
+            admReplyForm.style.display = "flex";
+            admMsgs.innerHTML = cur.messages.map(m => `
+                <div class="msg ${m.role}">
+                    <div style="font-size:0.74rem; color:var(--muted);">${m.role === "admin" ? "أدمن 9TR" : "مستخدم"} • ${S9.esc(m.time)}</div>
+                    <div>${S9.esc(m.text)}</div>
+                    ${(m.imgs && m.imgs.length) ? m.imgs.map(src => `<img src="${src}" alt="attachment">`).join("") : ""}
+                </div>
+            `).join("");
+            admMsgs.scrollTop = admMsgs.scrollHeight;
+        } else {
+            admTitle.textContent = "اختر تذكرة";
+            admToggle.style.display = admBan.style.display = admReplyForm.style.display = "none";
+            admMsgs.innerHTML = "";
+        }
+
+        admAnnList.innerHTML = st.announcements.map(a => `<div class="t-card"><strong>${S9.esc(a.title)}</strong><div style="color:var(--muted); font-size:0.86rem;">${S9.esc(a.body)}</div></div>`).join("");
+        aBody.innerHTML = st.admins.map(a => `<tr><td style="direction:ltr;">${S9.esc(a.id)}</td><td>${a.active !== false ? "مفعل" : "محذوف"}</td><td>${a.active !== false ? `<button class="btn btn-danger" data-rem="${S9.esc(a.id)}">حذف</button>` : `<button class="btn btn-ok" data-res="${S9.esc(a.id)}">إرجاع</button>`}</td></tr>`).join("");
         bBody.innerHTML = st.bans.map(b => `<tr><td style="direction:ltr;">${S9.esc(b.id)}</td><td>${S9.esc(b.reason)}</td><td><button class="btn btn-ok" data-unban="${S9.esc(b.id)}">فك</button></td></tr>`).join("");
         logsBox.innerHTML = st.logs.map(l => `<div>[${l.time}] ${l.type} (${l.device}) - ${l.detail}</div>`).join("");
         whUrl.value = st.webhook || "";
     }
 
-    tBody.addEventListener("change", e => { const st = S9.load(); const t = st.tickets.find(x => x.id === e.target.dataset.st); if (t) { t.status = e.target.value; S9.save(st); } });
-    tBody.addEventListener("click", e => {
+    admTicketList.addEventListener("click", e => { const c = e.target.closest("[data-tid]"); if (c) { activeId = c.dataset.tid; render(); } });
+    admReplyForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const st = S9.load(); const t = st.tickets.find(x => x.id === activeId); if (!t) return;
+        const now = new Date().toLocaleTimeString("ar-JO", { hour: "2-digit", minute: "2-digit" });
+        t.messages.push({ role: "admin", text: admReplyInput.value.trim(), imgs: [], time: now });
+        S9.save(st); admReplyInput.value = ""; render();
+    });
+    admToggle.addEventListener("click", () => {
+        const st = S9.load(); const t = st.tickets.find(x => x.id === activeId); if (!t) return;
+        t.closed = !t.closed; S9.save(st); S9.log("TICKET_TOGGLE", `#${t.num} closed=${t.closed}`); render();
+    });
+    admBan.addEventListener("click", () => {
+        const st = S9.load(); const t = st.tickets.find(x => x.id === activeId); if (!t) return;
+        if (!st.bans.some(b => b.id === t.owner)) st.bans.unshift({ id: t.owner, reason: "حظر من تذكرة #" + t.num });
+        S9.save(st); S9.log("BAN_ADD", t.owner); render();
+    });
+    addAnnBtn.addEventListener("click", () => {
+        if (!annTitle.value.trim() || !annBody.value.trim()) return;
         const st = S9.load();
-        if (e.target.dataset.ban) { st.bans.unshift({ id: e.target.dataset.ban, reason: "حظر من الأدمن" }); S9.save(st); render(); }
-        if (e.target.dataset.del) { st.tickets = st.tickets.filter(x => x.id !== e.target.dataset.del); S9.save(st); render(); }
+        st.announcements.unshift({ id: "ANN-" + Date.now(), title: annTitle.value.trim(), body: annBody.value.trim(), at: new Date().toLocaleDateString("ar-JO") });
+        S9.save(st); annTitle.value = annBody.value = ""; render();
     });
     aBody.addEventListener("click", e => {
         const st = S9.load();
@@ -93,9 +194,13 @@
         if (e.target.dataset.res) { const a = st.admins.find(x => x.id === e.target.dataset.res); if (a) a.active = true; }
         S9.save(st); render();
     });
-    addBan.addEventListener("click", () => { if (!banId.value.trim()) return; const st = S9.load(); st.bans.unshift({ id: banId.value.trim(), reason: banReason.value.trim() || "محظور" }); S9.save(st); banId.value = ""; banReason.value = ""; render(); });
+    addBanBtn.addEventListener("click", () => {
+        if (!banId.value.trim()) return;
+        const st = S9.load(); st.bans.unshift({ id: banId.value.trim(), reason: banReason.value.trim() || "محظور" });
+        S9.save(st); banId.value = banReason.value = ""; render();
+    });
     bBody.addEventListener("click", e => { if (!e.target.dataset.unban) return; const st = S9.load(); st.bans = st.bans.filter(x => x.id !== e.target.dataset.unban); S9.save(st); render(); });
-    saveWh.addEventListener("click", () => { const st = S9.load(); st.webhook = whUrl.value.trim(); S9.save(st); alert("تم الحفظ"); });
+    saveWhBtn.addEventListener("click", () => { const st = S9.load(); st.webhook = whUrl.value.trim(); S9.save(st); alert("تم الحفظ"); });
     render();
 </script>
 </body>

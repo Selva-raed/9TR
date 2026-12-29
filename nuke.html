@@ -22,6 +22,7 @@
         .row { display:flex; gap:10px; flex-wrap:wrap; }
         .btn { border:none; border-radius:10px; padding:11px 18px; font-weight:800; cursor:pointer; font-size:1rem; }
         .btn-main { flex:1; min-width:180px; background:linear-gradient(135deg,var(--cyan),#0891b2); color:#041018; }
+        .btn-check { background:rgba(34,211,238,.14); color:var(--cyan); border:1px solid var(--border); }
         .btn-stop { background:rgba(239,68,68,.18); color:#fca5a5; border:1px solid rgba(239,68,68,.45); }
         .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
         .log-panel { background:#06050b; border:1px solid var(--border); border-radius:18px; padding:18px; }
@@ -39,7 +40,7 @@
 <main class="wrap">
     <section class="box">
         <h1 style="margin-bottom:6px;">صيانة قنوات السيرفر — Bot Edition</h1>
-        <p style="color:var(--muted); margin-bottom:18px;">إدارة قنوات محدودة بتوكن بوت مع إمكانية إرسال رسالة تنبيه واحدة وإيقاف فوري.</p>
+        <p style="color:var(--muted); margin-bottom:18px;">إدارة قنوات محدودة بتوكن بوت مع فحص سريع للاتصال ورسالة تنبيه واحدة وإيقاف فوري.</p>
 
         <form id="maintForm">
             <div class="grid">
@@ -55,6 +56,7 @@
             <label class="toggle"><input type="checkbox" id="sendNotice"> إرسال الرسالة مرة واحدة في أول قناة مُنشأة</label>
             <div class="row">
                 <button type="submit" class="btn btn-main" id="submitBtn">إطلاق التنفيذ</button>
+                <button type="button" class="btn btn-check" id="checkBtn">فحص سريع (404/200)</button>
                 <button type="button" class="btn btn-stop" id="stopBtn">إيقاف</button>
                 <button type="button" class="btn btn-dark" id="clearBtn">مسح اللوج</button>
             </div>
@@ -74,6 +76,7 @@
 
     const nLogs = document.getElementById("nLogs");
     const submitBtn = document.getElementById("submitBtn");
+    const checkBtn = document.getElementById("checkBtn");
     let controller = null;
 
     function nLog(msg, cls = "info") {
@@ -83,6 +86,14 @@
         nLogs.appendChild(d);
         nLogs.scrollTop = nLogs.scrollHeight;
         S9.log("MAINTENANCE_TOOL", msg);
+    }
+
+    function readInputs() {
+        const rawToken = document.getElementById("botToken").value.trim();
+        const gid = document.getElementById("guildId").value.trim();
+        const base = (document.getElementById("apiBase").value.trim() || "https://discord.com/api/v10").replace(/\/+$/, "");
+        const auth = rawToken.startsWith("Bot ") ? rawToken : `Bot ${rawToken}`;
+        return { rawToken, gid, base, auth };
     }
 
     async function apiFetch(base, auth, path, options = {}) {
@@ -107,6 +118,30 @@
         throw new Error(`Retry limit on ${path}`);
     }
 
+    checkBtn.addEventListener("click", async () => {
+        const { rawToken, gid, base, auth } = readInputs();
+        if (!rawToken || !gid) {
+            nLog("Check failed: enter bot token and guild ID.", "err");
+            return;
+        }
+        controller = new AbortController();
+        checkBtn.disabled = true;
+        try {
+            const meRes = await apiFetch(base, auth, "/users/@me");
+            nLog(`GET /users/@me -> HTTP ${meRes.status}`, meRes.ok ? "ok" : "err");
+            const guildRes = await apiFetch(base, auth, `/guilds/${gid}`);
+            if (guildRes.status === 404) {
+                nLog(`GET /guilds/${gid} -> HTTP 404 (wrong guild ID or bot not in server)`, "err");
+            } else {
+                nLog(`GET /guilds/${gid} -> HTTP ${guildRes.status}`, guildRes.ok ? "ok" : "err");
+            }
+        } catch (err) {
+            nLog(`Check error: ${err.message}`, "err");
+        } finally {
+            checkBtn.disabled = false;
+        }
+    });
+
     document.getElementById("stopBtn").addEventListener("click", () => {
         if (controller && !controller.signal.aborted) {
             controller.abort();
@@ -117,10 +152,9 @@
 
     document.getElementById("maintForm").addEventListener("submit", async e => {
         e.preventDefault();
-        const rawToken = document.getElementById("botToken").value.trim();
-        const gid = document.getElementById("guildId").value.trim();
-        const base = (document.getElementById("apiBase").value.trim() || "https://discord.com/api/v10").replace(/\/+$/, "");
-        const auth = rawToken.startsWith("Bot ") ? rawToken : `Bot ${rawToken}`;
+        const { rawToken, gid, base, auth } = readInputs();
+        if (!rawToken || !gid) return;
+
         const name = (document.getElementById("chName").value.trim() || "9tr-room").slice(0, 40);
         const count = Math.min(10, Math.max(1, parseInt(document.getElementById("chCount").value, 10) || 3));
         const noticeMsg = document.getElementById("noticeMsg").value.trim();
@@ -164,7 +198,7 @@
             nLog("Maintenance finished.", "warn");
         } catch (err) {
             if (err.name === "AbortError") nLog("Execution aborted.", "warn");
-            else nLog(`Error: ${err.message} (check CORS, token, or proxy)`, "err");
+            else nLog(`Error: ${err.message} (check CORS, token, guild ID, or proxy)`, "err");
         } finally {
             submitBtn.disabled = false;
         }

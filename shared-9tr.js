@@ -1,6 +1,6 @@
 (function () {
     const ADMIN_CODE = "9TR-SELVA-RAED-1000";
-    const STATE_KEY = "9TR_MULTI_STATE_V1";
+    const STATE_KEY = "9TR_MULTI_STATE_V2";
     const DEV_KEY = "9TR_DEV_ID_V1";
 
     function getDeviceId() {
@@ -13,12 +13,22 @@
     }
 
     const DEVICE_ID = getDeviceId();
-    const defaults = { usage: { "Username Tool": 0, "Nuke Tool": 0, "Copy Tool": 0 }, tickets: [], admins: [], bans: [], logs: [], webhook: "" };
+    const defaults = {
+        nextTicketNumber: 500,
+        usage: { "Username Tool": 0, "Nuke Tool": 0, "Copy Tool": 0 },
+        tickets: [],
+        admins: [],
+        bans: [],
+        logs: [],
+        webhook: ""
+    };
 
     function load() {
         try {
             const p = JSON.parse(localStorage.getItem(STATE_KEY) || "null") || {};
+            const n = Number(p.nextTicketNumber);
             return {
+                nextTicketNumber: Number.isFinite(n) && n >= 500 ? n : 500,
                 usage: Object.assign({}, defaults.usage, p.usage || {}),
                 tickets: Array.isArray(p.tickets) ? p.tickets : [],
                 admins: Array.isArray(p.admins) ? p.admins : [],
@@ -26,7 +36,9 @@
                 logs: Array.isArray(p.logs) ? p.logs : [],
                 webhook: p.webhook || ""
             };
-        } catch { return JSON.parse(JSON.stringify(defaults)); }
+        } catch {
+            return JSON.parse(JSON.stringify(defaults));
+        }
     }
 
     function save(st) { localStorage.setItem(STATE_KEY, JSON.stringify(st)); }
@@ -41,7 +53,11 @@
         save(st);
         if (st.webhook) {
             try {
-                await fetch(st.webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: `**[9TR | ${type}]** ${detail} (\`${DEVICE_ID}\`)` }) });
+                await fetch(st.webhook, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ content: `**[9TR | ${type}]** ${detail} (\`${DEVICE_ID}\`)` })
+                });
             } catch {}
         }
     }

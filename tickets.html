@@ -3,219 +3,389 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9TR | التذاكر</title>
+    <title>9TR | مركز التذاكر</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        :root { --bg:#050508; --panel:#0d1017; --panel-2:#141923; --border:#232b3b; --text:#f3f4f6; --muted:#9ca3af; --cyan:#22d3ee; --blue:#3b82f6; --purple:#a855f7; }
-        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
-        body { background:var(--bg); color:var(--text); min-height:100vh; }
-        .nav { position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); background:rgba(7,9,14,.86); border-bottom:1px solid var(--border); }
-        .nav-inner { max-width:1200px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
-        .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font-weight:900; }
-        .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; }
-        .nav-links { display:flex; gap:18px; }
-        .nav-links a { color:var(--muted); text-decoration:none; font-weight:700; }
-        .nav-links a.active, .nav-links a:hover { color:#fff; }
-        .btn { border:none; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; }
-        .btn-cyan { background:var(--cyan); color:#041018; }
-        .btn-blue { background:#60a5fa; color:#061224; display:inline-flex; align-items:center; gap:8px; }
-        .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
-        .container { max-width:1200px; margin:0 auto; padding:28px 20px 60px; }
-        .top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:22px; }
-        .layout { display:grid; grid-template-columns:340px 1fr; gap:20px; align-items:start; }
-        .list { display:flex; flex-direction:column; gap:10px; }
-        .t-item { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; cursor:pointer; text-align:right; color:var(--text); }
-        .t-item.active { border-color:var(--cyan); background:var(--panel-2); }
-        .chat-shell { background:var(--panel); border:1px solid var(--border); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; min-height:520px; }
-        .chat-head { padding:14px 18px; background:var(--panel-2); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-        .messages { padding:18px; display:flex; flex-direction:column; gap:12px; flex:1; max-height:420px; overflow-y:auto; }
-        .msg { max-width:78%; padding:11px 14px; border-radius:14px; font-size:.9rem; line-height:1.55; }
-        .msg.user { background:var(--blue); color:#fff; align-self:flex-start; border-bottom-right-radius:4px; }
-        .msg.admin { background:var(--panel-2); border:1px solid var(--border); color:#e5e7eb; align-self:flex-end; border-bottom-left-radius:4px; }
-        .msg img { display:block; max-width:240px; border-radius:10px; margin-top:8px; }
-        .meta { font-size:.74rem; opacity:.8; margin-bottom:3px; }
-        .closed-bar { padding:14px 18px; background:rgba(15,23,42,.92); border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:.9rem; }
-        .reply-form { display:flex; gap:8px; padding:12px 16px; border-top:1px solid var(--border); background:#090c14; }
-        input, select, textarea { width:100%; background:#090c14; border:1px solid var(--border); color:#fff; border-radius:10px; padding:10px 12px; margin:6px 0 12px; outline:none; }
-        .reply-form input { margin:0; }
-        .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.82); display:none; align-items:center; justify-content:center; padding:16px; z-index:90; }
-        .backdrop.show { display:flex; }
-        .modal { width:100%; max-width:520px; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; }
-        @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+        :root {
+            --bg: #050508;
+            --surface: #0c0d14;
+            --surface-2: #141522;
+            --border: rgba(168, 85, 247, 0.22);
+            --purple: #a855f7;
+            --cyan: #22d3ee;
+            --gold: #f59e0b;
+            --text: #f4f4f8;
+            --muted: #9ca3af;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 85% 0%, rgba(168, 85, 247, 0.16), transparent 42%),
+                radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.09), transparent 36%);
+        }
+        .topbar {
+            position: sticky; top: 0; z-index: 30;
+            backdrop-filter: blur(12px);
+            background: rgba(7, 8, 13, 0.88);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar-inner {
+            max-width: 1320px; margin: 0 auto; padding: 12px 20px;
+            display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 900; letter-spacing: 1px; }
+        .brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--purple); }
+        .top-links { display: flex; gap: 18px; align-items: center; }
+        .top-links a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 0.92rem; }
+        .top-links a.active, .top-links a:hover { color: var(--cyan); }
+        .btn {
+            border: none; border-radius: 10px; padding: 9px 15px; font-weight: 800; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem;
+        }
+        .btn-purple { background: linear-gradient(135deg, var(--purple), #7e22ce); color: #fff; }
+        .btn-cyan { background: linear-gradient(135deg, var(--cyan), #06b6d4); color: #051018; }
+        .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+        .shell {
+            max-width: 1320px; margin: 0 auto; padding: 24px 20px 56px;
+            display: grid; grid-template-columns: 1fr 310px; gap: 22px; align-items: start;
+        }
+        .main-panel {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+            overflow: hidden; min-height: 620px; display: flex; flex-direction: column;
+        }
+        .ticket-head {
+            padding: 16px 20px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+        }
+        .badge {
+            padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+            background: rgba(245, 158, 11, 0.16); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+        .badge.open { background: rgba(34, 211, 238, 0.14); color: var(--cyan); border-color: rgba(34, 211, 238, 0.35); }
+        .chat-body {
+            padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 14px;
+            max-height: 520px; overflow-y: auto;
+        }
+        .msg { max-width: 78%; padding: 12px 15px; border-radius: 16px; font-size: 0.92rem; line-height: 1.6; }
+        .msg.user {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.32), rgba(109, 40, 217, 0.36));
+            border: 1px solid rgba(168, 85, 247, 0.5); align-self: flex-start; border-bottom-right-radius: 4px;
+        }
+        .msg.admin {
+            background: var(--surface-2); border: 1px solid rgba(34, 211, 238, 0.32);
+            align-self: flex-end; border-bottom-left-radius: 4px;
+        }
+        .msg-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+        .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .thumbs img { max-width: 240px; border-radius: 10px; border: 1px solid var(--border); }
+        .closed-notice {
+            padding: 14px 18px; text-align: center; color: var(--muted);
+            background: rgba(12, 13, 20, 0.95); border-top: 1px solid var(--border); font-size: 0.9rem;
+        }
+        .composer {
+            padding: 12px 16px; background: #080910; border-top: 1px solid var(--border);
+            display: flex; gap: 8px; align-items: center;
+        }
+        .composer input { flex: 1; background: var(--surface-2); border: 1px solid var(--border); color: #fff; border-radius: 10px; padding: 10px 12px; outline: none; }
+
+        /* Form inside main panel */
+        .form-view { padding: 24px; display: none; }
+        .form-view.active { display: block; }
+        .cat-box {
+            background: var(--surface-2); border: 1px solid var(--purple); border-radius: 14px;
+            padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 0.9rem; }
+        .field input, .field select, .field textarea {
+            width: 100%; background: #090a11; border: 1px solid var(--border); color: #fff;
+            border-radius: 12px; padding: 12px 14px; outline: none;
+        }
+        .field textarea { min-height: 125px; resize: vertical; }
+        .attach-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        /* Sidebar */
+        .sidebar { display: flex; flex-direction: column; gap: 14px; }
+        .side-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+        .profile-box { padding: 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+        .avatar {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            color: #050508; font-weight: 900; display: grid; place-items: center;
+        }
+        .side-nav { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .side-btn {
+            width: 100%; background: transparent; color: var(--text); border: 1px solid transparent;
+            border-radius: 11px; padding: 11px 14px; text-align: right; font-weight: 700; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .side-btn.active, .side-btn:hover { background: var(--surface-2); border-color: var(--border); color: var(--cyan); }
+        .mini-list { padding: 0 10px 12px; display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; }
+        .mini-item {
+            background: #090a11; border: 1px solid var(--border); border-radius: 10px;
+            padding: 9px 11px; text-align: right; color: var(--text); cursor: pointer; font-size: 0.85rem;
+        }
+        .mini-item.active { border-color: var(--purple); }
+        .ann-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+
+        @media (max-width: 980px) { .shell { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-<nav class="nav">
-    <div class="nav-inner">
-        <a href="index.html" class="brand"><img src="9TR.png" alt="9TR"><span>9TR</span></a>
-        <div class="nav-links">
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="index.html" class="brand"><img src="9TR.png" alt="9TR"><span>9TR Support</span></a>
+        <div class="top-links">
             <a href="index.html">الأدوات</a>
-            <a href="tickets.html" class="active">التذاكر</a>
-            <a href="admin.html" id="navAdmin" style="display:none;">صفحة الأدمن</a>
+            <a href="tickets.html" class="active">تذاكري</a>
+            <a href="admin.html" id="navAdmin" style="display:none; color:var(--gold);">لوحة الأدمن</a>
         </div>
+        <button class="btn btn-ghost" id="topActionBtn">دخول</button>
     </div>
-</nav>
+</header>
 
-<main class="container">
-    <div class="top-bar">
-        <div><h1>تذاكر 9TR</h1><p style="color:var(--muted); font-size:.9rem;">الترقيم يبدأ من #500 — تظهر تذاكرك فقط.</p></div>
-        <button class="btn btn-cyan" id="openNew">+ تذكرة جديدة</button>
-    </div>
-
-    <div class="layout">
-        <aside class="list" id="ticketList"></aside>
-
-        <section class="chat-shell">
-            <div class="chat-head">
-                <div>
-                    <strong id="activeTitle">اختر تذكرة</strong>
-                    <div style="color:var(--muted); font-size:.82rem;" id="activeMeta"></div>
+<main class="shell">
+    <section class="main-panel">
+        <div id="chatView" style="display:flex; flex-direction:column; flex:1;">
+            <div class="ticket-head">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <button class="btn btn-ghost" id="backToNewBtn">← تذكرة جديدة</button>
+                    <strong id="ticketHeading">اختر تذكرة من القائمة</strong>
+                    <span class="badge" id="ticketBadge" style="display:none;">مغلقة</span>
                 </div>
-                <div style="display:flex; gap:8px; align-items:center;">
-                    <button class="btn btn-blue" id="reopenBtn" style="display:none;">🔓 إعادة فتح التذكرة</button>
-                    <button class="btn btn-dark" id="closeBtn" style="display:none;">إغلاق التذكرة</button>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn btn-purple" id="reopenBtn" style="display:none;">🔓 إعادة فتح التذكرة</button>
+                    <button class="btn btn-ghost" id="closeBtn" style="display:none;">إغلاق التذكرة</button>
                 </div>
             </div>
-            <div class="messages" id="msgBox"><div style="color:var(--muted);">لا توجد تذكرة محددة.</div></div>
-            <div class="closed-bar" id="closedBar" style="display:none;">🔒 هذه التذكرة مغلقة يمكنك إعادة فتحها من الزر بالأعلى</div>
-            <form class="reply-form" id="replyForm" style="display:none;">
-                <input id="replyText" placeholder="اكتب رسالتك..." required>
-                <label class="btn btn-dark" style="cursor:pointer;">📎<input type="file" id="replyImg" accept="image/*" style="display:none;"></label>
+            <div class="chat-body" id="chatBody">
+                <div style="color:var(--muted);">افتح تذكرة جديدة أو اختر تذكرة سابقة من القائمة الجانبية.</div>
+            </div>
+            <div class="closed-notice" id="closedNotice" style="display:none;">🔒 هذه التذكرة مغلقة يمكنك إعادة فتحها من الزر بالأعلى</div>
+            <form class="composer" id="replyForm" style="display:none;">
+                <input id="replyInput" placeholder="اكتب ردك هنا..." required>
+                <label class="btn btn-ghost" style="cursor:pointer;">📎<input type="file" id="replyFiles" accept="image/*" multiple style="display:none;"></label>
                 <button class="btn btn-cyan">إرسال</button>
             </form>
-        </section>
-    </div>
-</main>
+        </div>
 
-<div class="backdrop" id="newModal">
-    <div class="modal">
-        <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>فتح تذكرة جديدة</h3><button class="btn btn-dark" id="closeNew">✕</button></div>
-        <form id="newForm">
-            <label>الأداة</label>
-            <select id="tTool"><option>Username Tool</option><option>Nuke Tool</option><option>Copy Tool</option></select>
-            <label>عنوان التذكرة</label>
-            <input id="tTitle" placeholder="مثال: المفتاح لم يتفعل في الأداة" required>
-            <label>وصف المشكلة</label>
-            <textarea id="tDesc" placeholder="اشرح المشكلة بالتفصيل..." required></textarea>
-            <label>مرفق صورة (اختياري)</label>
-            <input type="file" id="tImg" accept="image/*">
-            <button class="btn btn-cyan" style="width:100%;">إنشاء التذكرة</button>
-        </form>
-    </div>
-</div>
+        <div class="form-view" id="newView">
+            <h2 style="margin-bottom:14px;">تذكرة جديدة — 9TR</h2>
+            <div class="cat-box">
+                <div>
+                    <strong style="color:var(--cyan);">دعم أدوات 9TR</strong>
+                    <div style="color:var(--muted); font-size:0.84rem;">مشكلة أو استفسار عن أداة</div>
+                </div>
+                <span style="color:var(--gold); font-weight:800;" id="nextNumLabel">#500</span>
+            </div>
+            <form id="createForm">
+                <div class="field">
+                    <label>عنوان التذكرة *</label>
+                    <input id="fTitle" placeholder="مثال: الأداة تتوقف بعد التحديث" required>
+                </div>
+                <div class="field">
+                    <label>اختر الأداة *</label>
+                    <select id="fTool">
+                        <option value="Username Tool">Username Tool</option>
+                        <option value="Nuke Tool">Nuke Tool</option>
+                        <option value="Copy Tool">Copy Tool</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>وصف المشكلة *</label>
+                    <textarea id="fDesc" placeholder="اكتب ما يحصل معك، متى بدأت المشكلة، وما الخطأ الظاهر..." required></textarea>
+                </div>
+                <div class="attach-row">
+                    <label class="btn btn-ghost" style="cursor:pointer;">
+                        📎 المرفقات (<span id="attachCount">0</span>/5)
+                        <input type="file" id="fFiles" accept="image/*" multiple style="display:none;">
+                    </label>
+                    <button class="btn btn-purple">إنشاء التذكرة</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="form-view" id="annView">
+            <h2 style="margin-bottom:14px;">الإعلانات</h2>
+            <div id="annList"></div>
+        </div>
+    </section>
+
+    <aside class="sidebar">
+        <div class="side-card">
+            <div class="profile-box">
+                <div class="avatar">9T</div>
+                <div>
+                    <div style="font-weight:800;">9TR Member</div>
+                    <div style="color:var(--muted); font-size:0.78rem; direction:ltr;" id="devLabel"></div>
+                </div>
+            </div>
+            <div class="side-nav">
+                <button class="side-btn active" data-view="tickets"><span>🎫 تذاكري</span><span id="myCount">0</span></button>
+                <button class="side-btn" data-view="new"><span>+ تذكرة جديدة</span></button>
+                <button class="side-btn" data-view="ann"><span>📢 الإعلانات</span></button>
+            </div>
+            <div class="mini-list" id="sidebarTickets"></div>
+        </div>
+
+        <div class="side-card" style="padding:14px;">
+            <div style="font-weight:800; margin-bottom:4px;">سيرفر الدسكورد</div>
+            <div style="color:var(--muted); font-size:0.84rem; margin-bottom:10px;">المجتمع والتحديثات</div>
+            <a href="https://discord.gg/رابط-سيرفرك" target="_blank" class="btn btn-ghost" style="width:100%; justify-content:center;">انضم إلى 9TR</a>
+        </div>
+    </aside>
+</main>
 
 <script src="shared-9tr.js"></script>
 <script>
     const S9 = window.S9TR;
     S9.guardAccess(false);
-    if (S9.isAdmin()) document.getElementById("navAdmin").style.display = "inline";
-
-    let selectedId = null;
-
-    function readImg(file) {
-        if (!file) return Promise.resolve("");
-        if (file.size > 700 * 1024) { alert("حجم الصورة أكبر من 700KB."); return Promise.resolve(null); }
-        return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
+    devLabel.textContent = S9.DEVICE_ID;
+    if (S9.isAdmin()) {
+        navAdmin.style.display = "inline";
+        topActionBtn.textContent = "خروج الأدمن";
+        topActionBtn.onclick = () => { S9.logoutAdminDevice(); location.href = "index.html"; };
+    } else {
+        topActionBtn.textContent = "دخول الأدمن";
+        topActionBtn.onclick = () => { location.href = "index.html"; };
     }
 
-    function renderList() {
-        const st = S9.load();
-        const mine = st.tickets.filter(t => t.owner === S9.DEVICE_ID);
-        if (!selectedId && mine.length) selectedId = mine[0].id;
-        ticketList.innerHTML = mine.length ? mine.map(t => `
-            <button class="t-item ${t.id === selectedId ? "active" : ""}" data-id="${t.id}">
-                <div style="display:flex; justify-content:space-between;"><strong>#${t.num}</strong><span>${t.closed ? "مغلقة" : "مفتوحة"}</span></div>
-                <div style="font-weight:800; margin-top:4px;">${S9.esc(t.title)}</div>
-                <div style="color:var(--muted); font-size:.82rem;">${S9.esc(t.tool)}</div>
-            </button>
-        `).join("") : `<div style="color:var(--muted);">لا توجد تذاكر بعد.</div>`;
-        renderChat();
-    }
+    let currentView = "tickets";
+    let activeId = null;
 
-    function renderChat() {
-        const st = S9.load();
-        const t = st.tickets.find(x => x.id === selectedId && x.owner === S9.DEVICE_ID);
-        if (!t) {
-            activeTitle.textContent = "اختر تذكرة";
-            activeMeta.textContent = "";
-            msgBox.innerHTML = `<div style="color:var(--muted);">افتح تذكرة جديدة للبدء.</div>`;
-            reopenBtn.style.display = closeBtn.style.display = replyForm.style.display = closedBar.style.display = "none";
-            return;
+    async function readFiles(fileList, maxCount = 5) {
+        const files = Array.from(fileList || []).slice(0, maxCount);
+        const out = [];
+        for (const f of files) {
+            if (f.size > 650 * 1024) { alert("حجم أحد المرفقات أكبر من 650KB."); return null; }
+            out.push(await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); }));
         }
-        activeTitle.textContent = `#${t.num} — ${t.title}`;
-        activeMeta.textContent = `${t.tool} • ${t.createdAt}`;
-        reopenBtn.style.display = t.closed ? "inline-flex" : "none";
-        closeBtn.style.display = t.closed ? "none" : "inline-flex";
-        closedBar.style.display = t.closed ? "block" : "none";
-        replyForm.style.display = t.closed ? "none" : "flex";
+        return out;
+    }
 
-        msgBox.innerHTML = t.messages.map(m => `
-            <div class="msg ${m.role}">
-                <div class="meta">${m.role === "admin" ? "الدعم • 9TR" : "أنت"} • ${S9.esc(m.time)}</div>
-                <div>${S9.esc(m.text)}</div>
-                ${m.img ? `<img src="${m.img}" alt="attachment">` : ""}
+    function switchView(v) {
+        currentView = v;
+        document.querySelectorAll(".side-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+        chatView.style.display = v === "tickets" ? "flex" : "none";
+        newView.classList.toggle("active", v === "new");
+        annView.classList.toggle("active", v === "ann");
+        if (v === "ann") renderAnnouncements();
+    }
+
+    document.querySelectorAll(".side-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+    backToNewBtn.addEventListener("click", () => switchView("new"));
+    fFiles.addEventListener("change", () => { attachCount.textContent = Math.min(5, fFiles.files.length); });
+
+    function renderAnnouncements() {
+        const st = S9.load();
+        annList.innerHTML = st.announcements.map(a => `
+            <div class="ann-card">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>${S9.esc(a.title)}</strong><span style="color:var(--gold); font-size:0.8rem;">${S9.esc(a.at)}</span></div>
+                <p style="color:var(--muted); font-size:0.9rem;">${S9.esc(a.body)}</p>
             </div>
         `).join("");
-        msgBox.scrollTop = msgBox.scrollHeight;
     }
 
-    openNew.addEventListener("click", () => newModal.classList.add("show"));
-    closeNew.addEventListener("click", () => newModal.classList.remove("show"));
-    ticketList.addEventListener("click", e => {
-        const btn = e.target.closest("[data-id]");
+    function render() {
+        const st = S9.load();
+        nextNumLabel.textContent = "#" + st.nextTicketNumber;
+        const mine = st.tickets.filter(t => t.owner === S9.DEVICE_ID);
+        myCount.textContent = mine.length;
+        if (!activeId && mine.length) activeId = mine[0].id;
+
+        sidebarTickets.innerHTML = mine.map(t => `
+            <button class="mini-item ${t.id === activeId ? "active" : ""}" data-tid="${t.id}">
+                <strong>#${t.num}</strong> — ${S9.esc(t.title)}
+                <div style="color:var(--muted); font-size:0.76rem;">${t.closed ? "مغلقة" : "مفتوحة"} • ${S9.esc(t.tool)}</div>
+            </button>
+        `).join("");
+
+        const cur = st.tickets.find(t => t.id === activeId && t.owner === S9.DEVICE_ID);
+        if (!cur) {
+            ticketHeading.textContent = "لا توجد تذكرة محددة";
+            ticketBadge.style.display = reopenBtn.style.display = closeBtn.style.display = closedNotice.style.display = replyForm.style.display = "none";
+            return;
+        }
+
+        ticketHeading.textContent = `#${cur.num} — ${cur.title}`;
+        ticketBadge.style.display = "inline-flex";
+        ticketBadge.textContent = cur.closed ? "مغلقة" : "مفتوحة";
+        ticketBadge.className = "badge" + (cur.closed ? "" : " open");
+        reopenBtn.style.display = cur.closed ? "inline-flex" : "none";
+        closeBtn.style.display = cur.closed ? "none" : "inline-flex";
+        closedNotice.style.display = cur.closed ? "block" : "none";
+        replyForm.style.display = cur.closed ? "none" : "flex";
+
+        chatBody.innerHTML = cur.messages.map(m => `
+            <div class="msg ${m.role}">
+                <div class="msg-meta">${m.role === "admin" ? "دعم 9TR" : "أنت"} • ${S9.esc(m.time)}</div>
+                <div>${S9.esc(m.text)}</div>
+                ${(m.imgs && m.imgs.length) ? `<div class="thumbs">${m.imgs.map(src => `<img src="${src}" alt="attachment">`).join("")}</div>` : ""}
+            </div>
+        `).join("");
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    sidebarTickets.addEventListener("click", e => {
+        const btn = e.target.closest("[data-tid]");
         if (!btn) return;
-        selectedId = btn.dataset.id;
-        renderList();
+        activeId = btn.dataset.tid;
+        switchView("tickets");
+        render();
     });
 
-    newForm.addEventListener("submit", async e => {
+    createForm.addEventListener("submit", async e => {
         e.preventDefault();
-        const img = await readImg(tImg.files[0]);
-        if (img === null) return;
+        const imgs = await readFiles(fFiles.files, 5);
+        if (imgs === null) return;
         const st = S9.load();
         const num = st.nextTicketNumber;
         st.nextTicketNumber = num + 1;
         const id = "T-" + num;
         const now = new Date().toLocaleTimeString("ar-JO", { hour: "2-digit", minute: "2-digit" });
         st.tickets.unshift({
-            id, num, owner: S9.DEVICE_ID, tool: tTool.value, title: tTitle.value.trim(),
+            id, num, owner: S9.DEVICE_ID, tool: fTool.value, title: fTitle.value.trim(),
             closed: false, createdAt: new Date().toLocaleDateString("ar-JO"),
-            messages: [{ role: "user", text: tDesc.value.trim(), img, time: now }]
+            messages: [{ role: "user", text: fDesc.value.trim(), imgs, time: now }]
         });
         S9.save(st);
-        S9.log("TICKET_OPEN", `#${num} (${tTool.value})`);
-        selectedId = id;
+        S9.log("TICKET_OPEN", `#${num} (${fTool.value})`);
+        activeId = id;
         e.target.reset();
-        newModal.classList.remove("show");
-        renderList();
+        attachCount.textContent = "0";
+        switchView("tickets");
+        render();
     });
 
     replyForm.addEventListener("submit", async e => {
         e.preventDefault();
-        const img = await readImg(replyImg.files[0]);
-        if (img === null) return;
+        const imgs = await readFiles(replyFiles.files, 5);
+        if (imgs === null) return;
         const st = S9.load();
-        const t = st.tickets.find(x => x.id === selectedId);
+        const t = st.tickets.find(x => x.id === activeId);
         if (!t || t.closed) return;
         const now = new Date().toLocaleTimeString("ar-JO", { hour: "2-digit", minute: "2-digit" });
-        t.messages.push({ role: S9.isAdmin() ? "admin" : "user", text: replyText.value.trim(), img, time: now });
+        t.messages.push({ role: S9.isAdmin() ? "admin" : "user", text: replyInput.value.trim(), imgs, time: now });
         S9.save(st);
-        replyText.value = "";
-        replyImg.value = "";
-        renderChat();
+        replyInput.value = "";
+        replyFiles.value = "";
+        render();
     });
 
     closeBtn.addEventListener("click", () => {
-        const st = S9.load(); const t = st.tickets.find(x => x.id === selectedId);
-        if (!t) return; t.closed = true; S9.save(st); S9.log("TICKET_CLOSE", `Closed #${t.num}`); renderList();
+        const st = S9.load(); const t = st.tickets.find(x => x.id === activeId);
+        if (!t) return; t.closed = true; S9.save(st); S9.log("TICKET_CLOSE", `#${t.num}`); render();
     });
-
     reopenBtn.addEventListener("click", () => {
-        const st = S9.load(); const t = st.tickets.find(x => x.id === selectedId);
-        if (!t) return; t.closed = false; S9.save(st); S9.log("TICKET_REOPEN", `Reopened #${t.num}`); renderList();
+        const st = S9.load(); const t = st.tickets.find(x => x.id === activeId);
+        if (!t) return; t.closed = false; S9.save(st); S9.log("TICKET_REOPEN", `#${t.num}`); render();
     });
 
-    renderList();
+    render();
 </script>
 </body>
 </html>

@@ -3,24 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9TR | Nuke Tool v4</title>
+    <title>9TR | Server Maintenance</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        :root { --bg:#050508; --panel:#0b0a12; --panel-2:#141122; --border:rgba(34,211,238,.35); --purple:#a855f7; --cyan:#22d3ee; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; }
+        :root { --bg:#050508; --panel:#0b0a12; --panel-2:#141122; --border:rgba(34,211,238,.35); --cyan:#22d3ee; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; }
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
         body { background:var(--bg); color:var(--text); min-height:100vh; }
-        .nav { background:#07060d; border-bottom:1px solid var(--border); padding:13px 20px; display:flex; justify-content:space-between; align-items:center; }
+        .nav { background:#07060d; border-bottom:1px solid var(--border); padding:13px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
         .nav a { color:var(--muted); text-decoration:none; font-weight:700; margin-left:14px; }
         .nav a.active { color:var(--cyan); }
         .wrap { max-width:1040px; margin:0 auto; padding:26px 20px 60px; }
         .box { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:24px; margin-bottom:20px; }
-        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:14px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:14px; }
         label { display:block; font-size:.88rem; font-weight:700; margin-bottom:6px; color:var(--cyan); }
         input { width:100%; background:#07060d; border:1px solid var(--border); color:#fff; border-radius:10px; padding:11px 12px; outline:none; }
-        .btn { border:none; border-radius:10px; padding:11px 18px; font-weight:800; cursor:pointer; transition:0.2s; width:100%; font-size:1.05rem; background:linear-gradient(135deg,var(--cyan),#0891b2); color:#041018; }
-        .btn:disabled { opacity:0.6; cursor:not-allowed; }
+        .toggle { display:flex; align-items:center; gap:10px; margin-bottom:14px; font-weight:700; cursor:pointer; }
+        .toggle input { width:18px; height:18px; }
+        .row { display:flex; gap:10px; flex-wrap:wrap; }
+        .btn { border:none; border-radius:10px; padding:11px 18px; font-weight:800; cursor:pointer; font-size:1rem; }
+        .btn-main { flex:1; min-width:180px; background:linear-gradient(135deg,var(--cyan),#0891b2); color:#041018; }
+        .btn-stop { background:rgba(239,68,68,.18); color:#fca5a5; border:1px solid rgba(239,68,68,.45); }
+        .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
         .log-panel { background:#06050b; border:1px solid var(--border); border-radius:18px; padding:18px; }
         .log-stream { direction:ltr; text-align:left; font-family:monospace; font-size:.84rem; max-height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:5px; }
+        .ok { color:#34d399; } .err { color:#f87171; } .warn { color:#fbbf24; } .info { color:#22d3ee; }
     </style>
 </head>
 <body>
@@ -32,18 +38,26 @@
 
 <main class="wrap">
     <section class="box">
-        <h1 style="margin-bottom:6px;">إدارة القنوات — Bot Edition</h1>
-        <p style="color:var(--muted); margin-bottom:18px;">إعادة تهيئة قنوات سيرفر اختبار بتوكن بوت مع تسجيل حالة كل طلب.</p>
+        <h1 style="margin-bottom:6px;">صيانة قنوات السيرفر — Bot Edition</h1>
+        <p style="color:var(--muted); margin-bottom:18px;">إدارة قنوات محدودة بتوكن بوت مع إمكانية إرسال رسالة تنبيه واحدة وإيقاف فوري.</p>
 
-        <form id="nukeForm">
+        <form id="maintForm">
             <div class="grid">
                 <div><label for="botToken">توكن البوت (Bot Token) *</label><input type="password" id="botToken" required placeholder="ضع التوكن هنا..."></div>
                 <div><label for="guildId">Target Server ID *</label><input id="guildId" required placeholder="ضع آيدي السيرفر هنا..."></div>
                 <div><label for="chName">اسم الرومات الجديدة</label><input id="chName" value="9tr-room"></div>
-                <div><label for="chCount">عدد الرومات (1-20)</label><input type="number" id="chCount" min="1" max="20" value="5"></div>
+                <div><label for="chCount">عدد الرومات (1-10)</label><input type="number" id="chCount" min="1" max="10" value="3"></div>
             </div>
-
-            <button type="submit" class="btn" id="submitBtn">إطلاق التنفيذ</button>
+            <div class="grid">
+                <div><label for="apiBase">API Base URL (اختياري)</label><input id="apiBase" placeholder="https://discord.com/api/v10"></div>
+                <div><label for="noticeMsg">رسالة تنبيه واحدة (اختياري)</label><input id="noticeMsg" placeholder="تمت إعادة تهيئة القناة"></div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="sendNotice"> إرسال الرسالة مرة واحدة في أول قناة مُنشأة</label>
+            <div class="row">
+                <button type="submit" class="btn btn-main" id="submitBtn">إطلاق التنفيذ</button>
+                <button type="button" class="btn btn-stop" id="stopBtn">إيقاف</button>
+                <button type="button" class="btn btn-dark" id="clearBtn">مسح اللوج</button>
+            </div>
         </form>
     </section>
 
@@ -55,73 +69,102 @@
 
 <script src="shared-9tr.js"></script>
 <script>
-    const S9 = window.S9TR || {
-        log: (type, msg) => console.log(`[${type}] ${msg}`),
-        guardAccess: () => {}
-    };
-
+    const S9 = window.S9TR || { log: () => {}, guardAccess: () => {} };
     S9.guardAccess(false);
 
     const nLogs = document.getElementById("nLogs");
     const submitBtn = document.getElementById("submitBtn");
+    let controller = null;
 
-    function nLog(msg, color = "#22d3ee") {
+    function nLog(msg, cls = "info") {
         const d = document.createElement("div");
-        d.style.color = color;
+        d.className = cls;
         d.textContent = `[${new Date().toLocaleTimeString("en-GB")}] ${msg}`;
         nLogs.appendChild(d);
         nLogs.scrollTop = nLogs.scrollHeight;
         S9.log("MAINTENANCE_TOOL", msg);
     }
 
-    document.getElementById("nukeForm").addEventListener("submit", async e => {
-        e.preventDefault();
+    async function apiFetch(base, auth, path, options = {}) {
+        for (let i = 0; i < 3; i++) {
+            const res = await fetch(`${base}${path}`, {
+                ...options,
+                signal: controller.signal,
+                headers: {
+                    Authorization: auth,
+                    ...(options.body ? { "Content-Type": "application/json" } : {})
+                }
+            });
+            if (res.status === 429) {
+                const body = await res.json().catch(() => ({}));
+                const waitMs = Math.min((Number(body.retry_after) || 1) * 1000, 4000);
+                nLog(`Rate limit (429), waiting ${waitMs}ms`, "warn");
+                await new Promise(r => setTimeout(r, waitMs));
+                continue;
+            }
+            return res;
+        }
+        throw new Error(`Retry limit on ${path}`);
+    }
 
+    document.getElementById("stopBtn").addEventListener("click", () => {
+        if (controller && !controller.signal.aborted) {
+            controller.abort();
+            nLog("Stopped by user.", "warn");
+        }
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => { nLogs.innerHTML = ""; });
+
+    document.getElementById("maintForm").addEventListener("submit", async e => {
+        e.preventDefault();
         const rawToken = document.getElementById("botToken").value.trim();
         const gid = document.getElementById("guildId").value.trim();
+        const base = (document.getElementById("apiBase").value.trim() || "https://discord.com/api/v10").replace(/\/+$/, "");
         const auth = rawToken.startsWith("Bot ") ? rawToken : `Bot ${rawToken}`;
-        const base = "https://discord.com/api/v10";
+        const name = (document.getElementById("chName").value.trim() || "9tr-room").slice(0, 40);
+        const count = Math.min(10, Math.max(1, parseInt(document.getElementById("chCount").value, 10) || 3));
+        const noticeMsg = document.getElementById("noticeMsg").value.trim();
+        const sendNotice = document.getElementById("sendNotice").checked;
 
-        if (!rawToken || !gid) {
-            nLog("Error: token and guild ID are required.", "#f87171");
-            return;
-        }
-
-        const name = (document.getElementById("chName").value.trim() || "9tr-room").slice(0, 50);
-        const count = Math.min(20, Math.max(1, parseInt(document.getElementById("chCount").value, 10) || 5));
-
+        controller = new AbortController();
         submitBtn.disabled = true;
-        nLog("Starting channel maintenance...", "#f59e0b");
+        nLog("Starting channel maintenance...", "warn");
 
         try {
-            const channelsRes = await fetch(`${base}/guilds/${gid}/channels`, {
-                headers: { Authorization: auth }
-            });
-            if (!channelsRes.ok) {
-                throw new Error(`Channels fetch failed (HTTP ${channelsRes.status})`);
+            const listRes = await apiFetch(base, auth, `/guilds/${gid}/channels`);
+            if (!listRes.ok) throw new Error(`GET channels failed (HTTP ${listRes.status})`);
+            const channels = await listRes.json();
+
+            for (const ch of channels.slice(0, 10)) {
+                const delRes = await apiFetch(base, auth, `/channels/${ch.id}`, { method: "DELETE" });
+                nLog(`DELETE ${ch.name} -> HTTP ${delRes.status}`, delRes.ok ? "ok" : "err");
             }
 
-            const channels = await channelsRes.json();
-            await Promise.all(channels.map(async c => {
-                const delRes = await fetch(`${base}/channels/${c.id}`, {
-                    method: "DELETE",
-                    headers: { Authorization: auth }
-                });
-                nLog(`DELETE ${c.name} -> HTTP ${delRes.status}`, delRes.ok ? "#34d399" : "#f87171");
-            }));
-
+            let firstChannelId = null;
             for (let i = 1; i <= count; i++) {
-                const createRes = await fetch(`${base}/guilds/${gid}/channels`, {
+                const createRes = await apiFetch(base, auth, `/guilds/${gid}/channels`, {
                     method: "POST",
-                    headers: { Authorization: auth, "Content-Type": "application/json" },
                     body: JSON.stringify({ name: `${name}-${i}`, type: 0 })
                 });
-                nLog(`CREATE ${name}-${i} -> HTTP ${createRes.status}`, createRes.ok ? "#34d399" : "#f87171");
+                nLog(`CREATE ${name}-${i} -> HTTP ${createRes.status}`, createRes.ok ? "ok" : "err");
+                if (createRes.ok && !firstChannelId) {
+                    const created = await createRes.json().catch(() => null);
+                    firstChannelId = created?.id || null;
+                }
             }
 
-            nLog("Maintenance finished.", "#f59e0b");
+            if (sendNotice && noticeMsg && firstChannelId) {
+                const msgRes = await apiFetch(base, auth, `/channels/${firstChannelId}/messages`, {
+                    method: "POST",
+                    body: JSON.stringify({ content: noticeMsg })
+                });
+                nLog(`NOTICE -> HTTP ${msgRes.status}`, msgRes.ok ? "ok" : "err");
+            }
+
+            nLog("Maintenance finished.", "warn");
         } catch (err) {
-            nLog(`Error: ${err.message}`, "#f87171");
+            if (err.name === "AbortError") nLog("Execution aborted.", "warn");
+            else nLog(`Error: ${err.message} (check CORS, token, or proxy)`, "err");
         } finally {
             submitBtn.disabled = false;
         }

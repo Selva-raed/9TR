@@ -20,6 +20,7 @@
         .btn-purple { background:linear-gradient(135deg,var(--purple),#7e22ce); color:#fff; }
         .btn-cyan { background:linear-gradient(135deg,var(--cyan),#06b6d4); color:#051018; }
         .btn-ghost { background:var(--surface-2); color:#fff; border:1px solid var(--border); }
+        .btn-danger { background:rgba(239,68,68,.16); color:#fca5a5; border:1px solid rgba(239,68,68,.42); }
 
         /* In RTL: first child = RIGHT (sidebar), second child = LEFT (main chat) */
         .shell { max-width:1320px; margin:0 auto; padding:24px 20px 56px; display:grid; grid-template-columns:310px 1fr; gap:22px; align-items:start; }
@@ -95,10 +96,11 @@
                 <div style="display:flex; gap:8px;">
                     <button class="btn btn-purple" id="reopenBtn" style="display:none;">🔓 إعادة فتح التذكرة</button>
                     <button class="btn btn-ghost" id="closeBtn" style="display:none;">إغلاق التذكرة</button>
+                    <button class="btn btn-danger" id="deleteBtn" style="display:none;">🗑 حذف التذكرة</button>
                 </div>
             </div>
             <div class="chat-body" id="chatBody"></div>
-            <div class="closed-notice" id="closedNotice" style="display:none;">🔒 هذه التذكرة مغلقة يمكنك إعادة فتحها من الزر بالأعلى</div>
+            <div class="closed-notice" id="closedNotice" style="display:none;">🔒 هذه التذكرة مغلقة ولا يمكن إغلاقها أو إعادة فتحها إلا من قِبل الأدمن</div>
             <form class="composer" id="replyForm" style="display:none;">
                 <input id="replyInput" placeholder="اكتب ردك..." required>
                 <label class="btn btn-ghost" style="cursor:pointer;">📎<input type="file" id="replyFiles" accept="image/*" multiple style="display:none;"></label>
@@ -128,7 +130,8 @@
     const S9 = window.S9TR;
     S9.guardAccess(false);
     devLabel.textContent = S9.DEVICE_ID;
-    if (S9.isAdmin()) { navAdmin.style.display = "inline"; topBtn.textContent = "خروج الأدمن"; topBtn.onclick = () => { S9.logoutAdminDevice(); location.href = "index.html"; }; }
+    const adminMode = S9.isAdmin();
+    if (adminMode) { navAdmin.style.display = "inline"; topBtn.textContent = "خروج الأدمن"; topBtn.onclick = () => { S9.logoutAdminDevice(); location.href = "index.html"; }; }
     else { topBtn.textContent = "دخول الأدمن"; topBtn.onclick = () => location.href = "index.html"; }
 
     let activeId = null;
@@ -155,16 +158,27 @@
     function render() {
         const st = S9.load();
         nextNumLabel.textContent = "#" + st.nextTicketNumber;
-        const mine = st.tickets.filter(t => t.owner === S9.DEVICE_ID);
-        myCount.textContent = mine.length;
-        if (!activeId && mine.length) activeId = mine[0].id;
-        sidebarTickets.innerHTML = mine.map(t => `<button class="mini-item ${t.id === activeId ? "active" : ""}" data-tid="${t.id}"><strong>#${t.num}</strong> — ${S9.esc(t.title)}<div style="color:var(--muted);font-size:.75rem;">${t.closed ? "مغلقة" : "مفتوحة"}</div></button>`).join("");
-        const cur = mine.find(t => t.id === activeId);
-        if (!cur) { ticketHeading.textContent = "لا توجد تذكرة"; ticketBadge.style.display = reopenBtn.style.display = closeBtn.style.display = closedNotice.style.display = replyForm.style.display = "none"; return; }
+        const visibleTickets = adminMode ? st.tickets : st.tickets.filter(t => t.owner === S9.DEVICE_ID);
+        myCount.textContent = visibleTickets.length;
+        if (activeId && !visibleTickets.some(t => t.id === activeId)) activeId = null;
+        if (!activeId && visibleTickets.length) activeId = visibleTickets[0].id;
+        sidebarTickets.innerHTML = visibleTickets.map(t => `<button class="mini-item ${t.id === activeId ? "active" : ""}" data-tid="${t.id}"><strong>#${t.num}</strong> — ${S9.esc(t.title)}<div style="color:var(--muted);font-size:.75rem;">${t.closed ? "مغلقة" : "مفتوحة"}</div></button>`).join("");
+        const cur = visibleTickets.find(t => t.id === activeId);
+        if (!cur) {
+            ticketHeading.textContent = "لا توجد تذكرة";
+            ticketBadge.style.display = reopenBtn.style.display = closeBtn.style.display = deleteBtn.style.display = closedNotice.style.display = replyForm.style.display = "none";
+            chatBody.innerHTML = "";
+            return;
+        }
         ticketHeading.textContent = `#${cur.num} — ${cur.title}`;
-        ticketBadge.style.display = "inline-flex"; ticketBadge.textContent = cur.closed ? "مغلقة" : "مفتوحة"; ticketBadge.className = "badge" + (cur.closed ? "" : " open");
-        reopenBtn.style.display = cur.closed ? "inline-flex" : "none"; closeBtn.style.display = cur.closed ? "none" : "inline-flex";
-        closedNotice.style.display = cur.closed ? "block" : "none"; replyForm.style.display = cur.closed ? "none" : "flex";
+        ticketBadge.style.display = "inline-flex";
+        ticketBadge.textContent = cur.closed ? "مغلقة" : "مفتوحة";
+        ticketBadge.className = "badge" + (cur.closed ? "" : " open");
+        reopenBtn.style.display = (adminMode && cur.closed) ? "inline-flex" : "none";
+        closeBtn.style.display = (adminMode && !cur.closed) ? "inline-flex" : "none";
+        deleteBtn.style.display = adminMode ? "inline-flex" : "none";
+        closedNotice.style.display = cur.closed ? "block" : "none";
+        replyForm.style.display = cur.closed ? "none" : "flex";
         chatBody.innerHTML = cur.messages.map(m => `<div class="msg ${m.role}"><div style="font-size:.74rem;color:var(--muted);">${m.role === "admin" ? "دعم 9TR" : "أنت"} • ${S9.esc(m.time)}</div><div>${S9.esc(m.text)}</div>${(m.imgs || []).map(src => `<img src="${src}">`).join("")}</div>`).join("");
         chatBody.scrollTop = chatBody.scrollHeight;
     }
@@ -179,11 +193,30 @@
     replyForm.addEventListener("submit", async e => {
         e.preventDefault(); const imgs = await readFiles(replyFiles.files); if (imgs === null) return;
         const st = S9.load(); const t = st.tickets.find(x => x.id === activeId); if (!t || t.closed) return;
-        t.messages.push({ role: S9.isAdmin() ? "admin" : "user", text: replyInput.value.trim(), imgs, time: new Date().toLocaleTimeString("ar-JO", { hour: "2-digit", minute: "2-digit" }) });
+        t.messages.push({ role: adminMode ? "admin" : "user", text: replyInput.value.trim(), imgs, time: new Date().toLocaleTimeString("ar-JO", { hour: "2-digit", minute: "2-digit" }) });
         S9.save(st); replyInput.value = ""; replyFiles.value = ""; render();
     });
-    closeBtn.addEventListener("click", () => { const st = S9.load(); const t = st.tickets.find(x => x.id === activeId); if (t) { t.closed = true; S9.save(st); render(); } });
-    reopenBtn.addEventListener("click", () => { const st = S9.load(); const t = st.tickets.find(x => x.id === activeId); if (t) { t.closed = false; S9.save(st); render(); } });
+    closeBtn.addEventListener("click", () => {
+        if (!adminMode) return;
+        const st = S9.load(); const t = st.tickets.find(x => x.id === activeId);
+        if (t) { t.closed = true; S9.save(st); S9.log("TICKET_CLOSE", `#${t.num}`); render(); }
+    });
+    reopenBtn.addEventListener("click", () => {
+        if (!adminMode) return;
+        const st = S9.load(); const t = st.tickets.find(x => x.id === activeId);
+        if (t) { t.closed = false; S9.save(st); S9.log("TICKET_REOPEN", `#${t.num}`); render(); }
+    });
+    deleteBtn.addEventListener("click", () => {
+        if (!adminMode || !activeId) return;
+        const st = S9.load(); const t = st.tickets.find(x => x.id === activeId);
+        if (!t) return;
+        if (!confirm(`هل أنت متأكد من حذف التذكرة #${t.num} نهائياً؟`)) return;
+        st.tickets = st.tickets.filter(x => x.id !== activeId);
+        activeId = null;
+        S9.save(st);
+        S9.log("TICKET_DELETE", `#${t.num}`);
+        render();
+    });
     render();
 </script>
 </body>

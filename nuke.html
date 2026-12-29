@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9TR | Nuke Tool v3</title>
+    <title>9TR | Nuke Tool v4</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root { --bg:#050508; --panel:#0b0a12; --panel-2:#141122; --border:rgba(34,211,238,.35); --purple:#a855f7; --cyan:#22d3ee; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; }
@@ -26,19 +26,21 @@
     </style>
 </head>
 <body>
+
 <nav class="nav">
-    <strong style="color:var(--cyan);">9TR Nuke Tool (Turbo Bot v3)</strong>
+    <strong style="color:var(--cyan);">9TR Nuke Tool (Turbo Bot)</strong>
     <div><a href="index.html">الرئيسية</a><a href="copy.html">Copy</a><a href="username.html">Username</a><a href="nuke.html" class="active">Nuke</a></div>
 </nav>
 
 <main class="wrap">
     <section class="box">
         <h1 style="margin-bottom:6px;">Nuke Tool — Turbo Edition</h1>
-        <p style="color:var(--muted); margin-bottom:18px;">تنظيف شامل للسيرفر: حذف رومات، سبام رسائل، وتصريف الأعضاء.</p>
+        <p style="color:var(--muted); margin-bottom:18px;">تنفيذ متوازي سريع عبر توكن البوت مع خيارات متقدمة.</p>
+        
         <form id="nukeForm">
             <div class="grid">
-                <div><label>توكن البوت (Bot Token) *</label><input type="password" id="botToken" placeholder="ضع التوكن هنا..." required></div>
-                <div><label>Target Server ID *</label><input id="guildId" placeholder="ضع آيدي السيرفر هنا..." required></div>
+                <div><label>توكن البوت (Bot Token) *</label><input type="password" id="botToken" required placeholder="ضع التوكن هنا..."></div>
+                <div><label>Target Server ID *</label><input id="guildId" required placeholder="ضع آيدي السيرفر هنا..."></div>
                 <div><label>اسم الرومات الجديدة</label><input id="chName" value="9tr-turbo"></div>
                 <div><label>عدد الرومات</label><input type="number" id="chCount" value="15"></div>
             </div>
@@ -67,8 +69,19 @@
     </section>
 </main>
 
+<!-- استدعاء كود الـ 9TR الأساسي -->
+<script src="shared-9tr.js"></script>
+
 <script>
-    // تعريف الوجات لتعمل حتى لو لم يوجد ملف JS خارجي
+    // التأكد من أن S9TR موجودة (في حال لم يتم تحميل الملف الخارجي)
+    const S9 = window.S9TR || { 
+        log: (type, msg) => console.log(`[${type}] ${msg}`), 
+        guardAccess: () => {} 
+    };
+
+    // حماية الدخول (إذا كنت مبند أو لست أدمن)
+    S9.guardAccess(false);
+
     const nLogs = document.getElementById("nLogs");
     function nLog(msg, color = "#22d3ee") {
         const d = document.createElement("div");
@@ -76,19 +89,20 @@
         d.textContent = `[${new Date().toLocaleTimeString("en-GB")}] ${msg}`;
         nLogs.appendChild(d);
         nLogs.scrollTop = nLogs.scrollHeight;
+        // تسجيل العملية في كود الـ 9TR الأساسي
+        S9.log("NUKE_TOOL", msg);
     }
 
     document.getElementById("nukeForm").addEventListener("submit", async e => {
         e.preventDefault();
         
-        // جلب القيم من المدخلات
         const token = document.getElementById("botToken").value.trim();
         const gid = document.getElementById("guildId").value.trim();
         const auth = `Bot ${token}`;
         const base = "https://discord.com/api/v10";
 
         if(!token || !gid) {
-            nLog("خطأ: يرجى إدخال التوكن والآيدي أولاً!", "#f87171");
+            nLog("خطأ: يرجى إدخال التوكن والآيدي!", "#f87171");
             return;
         }
 
@@ -138,7 +152,7 @@
                 }
             }
 
-            // 4. إدارة الأعضاء
+            // 4. إدارة الأعضاء (Admin, Ban, Kick)
             const membersRes = await fetch(`${base}/guilds/${gid}/members`, { headers: { Authorization: auth } });
             const members = await membersRes.json();
 

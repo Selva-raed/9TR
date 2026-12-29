@@ -6,33 +6,31 @@
     <title>9TR | الأدوات</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        :root { --bg:#050508; --panel:#0b0a12; --panel-2:#141122; --border:rgba(168,85,247,.34); --purple:#a855f7; --cyan:#22d3ee; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; }
+        :root { --bg:#050508; --panel:#0d1017; --panel-2:#141923; --border:#232b3b; --text:#f3f4f6; --muted:#9ca3af; --cyan:#22d3ee; --purple:#a855f7; }
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
-        body { background:var(--bg); color:var(--text); min-height:100vh; background-image:radial-gradient(circle at 80% 0%, rgba(168,85,247,.22), transparent 45%), radial-gradient(circle at 18% 20%, rgba(34,211,238,.12), transparent 40%); }
-        .nav { position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); background:rgba(5,5,8,.9); border-bottom:1px solid var(--border); }
-        .nav-inner { max-width:1180px; margin:0 auto; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; }
-        .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font-weight:900; letter-spacing:1.5px; }
-        .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:1px solid var(--gold); }
+        body { background:var(--bg); color:var(--text); min-height:100vh; background-image:radial-gradient(circle at 50% -10%, rgba(168,85,247,.14), transparent 45%); }
+        .nav { position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); background:rgba(7,9,14,.84); border-bottom:1px solid var(--border); }
+        .nav-inner { max-width:1160px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+        .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:900; letter-spacing:2px; }
+        .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; }
         .nav-links { display:flex; gap:18px; }
         .nav-links a { color:var(--muted); text-decoration:none; font-weight:700; }
-        .nav-links a.active, .nav-links a:hover { color:var(--cyan); }
-        .btn { border:none; border-radius:10px; padding:10px 16px; font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
-        .btn-purple { background:linear-gradient(135deg,var(--purple),#7e22ce); color:#fff; box-shadow:0 0 20px rgba(168,85,247,.25); }
-        .btn-cyan { background:linear-gradient(135deg,var(--cyan),#0891b2); color:#041018; }
-        .btn-gold { background:linear-gradient(135deg,var(--gold),#d97706); color:#090600; }
-        .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
-        .container { max-width:1180px; margin:0 auto; padding:32px 20px 64px; }
-        .hero { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:28px; margin-bottom:26px; }
-        .hero img { width:112px; height:112px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); box-shadow:0 0 32px rgba(168,85,247,.32); }
+        .nav-links a.active, .nav-links a:hover { color:#fff; }
+        .btn { border:none; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+        .btn-white { background:#fff; color:#050508; }
+        .btn-dark { background:var(--panel-2); color:var(--text); border:1px solid var(--border); }
+        .container { max-width:1160px; margin:0 auto; padding:34px 20px 60px; }
+        .hero { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:30px; margin-bottom:32px; }
+        .hero img { width:115px; height:115px; border-radius:50%; object-fit:cover; box-shadow:0 0 30px rgba(168,85,247,.25); }
         .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
         .card { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
-        .tag { display:inline-block; background:var(--panel-2); border:1px solid var(--border); border-radius:999px; padding:4px 12px; font-size:.8rem; color:var(--gold); margin-bottom:12px; font-weight:700; }
+        .tag { direction:ltr; display:inline-block; background:var(--panel-2); border:1px solid var(--border); border-radius:999px; padding:4px 12px; font-size:.82rem; color:#cbd5e1; margin-bottom:12px; }
         .card h3 { font-size:1.35rem; margin-bottom:8px; }
         .card p { color:var(--muted); margin-bottom:18px; line-height:1.65; }
-        .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.84); display:none; align-items:center; justify-content:center; padding:16px; z-index:90; }
+        .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; padding:16px; z-index:90; }
         .backdrop.show { display:flex; }
         .modal { width:100%; max-width:420px; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; }
-        input { width:100%; background:#07060d; border:1px solid var(--border); color:#fff; border-radius:10px; padding:11px 12px; margin:10px 0; outline:none; }
+        input { width:100%; background:#090c14; border:1px solid var(--border); color:#fff; border-radius:10px; padding:11px 12px; margin:10px 0; outline:none; }
     </style>
 </head>
 <body>
@@ -42,33 +40,33 @@
         <div class="nav-links">
             <a href="index.html" class="active">الأدوات</a>
             <a href="tickets.html">التذاكر</a>
-            <a href="admin.html" id="navAdmin" style="display:none; color:var(--gold);">لوحة الأدمن</a>
+            <a href="admin.html" id="navAdmin" style="display:none;">صفحة الأدمن</a>
         </div>
-        <button class="btn btn-dark" id="loginBtn">دخول</button>
+        <button class="btn btn-white" id="loginBtn">دخول</button>
     </div>
 </nav>
 
 <main class="container">
     <section class="hero">
         <div>
-            <h1 style="font-size:2.2rem; font-weight:900;">9TR Tools</h1>
-            <p style="color:var(--muted); margin-top:6px;">كل أداة في صفحة مستقلة مع بانل لوجات مباشر تحتها.</p>
+            <h1 style="font-size:2.3rem; font-weight:900;">9TR Tools</h1>
+            <p style="color:var(--muted); margin-top:6px;">صفحة الأدوات الرسمية لسيرفر 9TR.</p>
         </div>
-        <img src="9TR.png" alt="9TR">
+        <img src="9TR.png" alt="9TR Logo">
     </section>
 
     <section class="grid">
         <article class="card">
-            <div><span class="tag">Account Token • Permissions Clone</span><h3>Copy Tool</h3><p>نسخ السيرفر، الرومات، الرتب، والبرمشنات (Overwrites) مع لوجات حية.</p></div>
-            <a href="copy.html" class="btn btn-purple">استخدام الأداة</a>
+            <div><span class="tag"># us·er·n·am·e-toOl</span><h3>Username Tool</h3><p>فحص وتوليد أسماء المستخدمين بسرعة.</p></div>
+            <a href="username.html" class="btn btn-white">استخدام الأداة</a>
         </article>
         <article class="card">
-            <div><span class="tag">Account Token • Generator & Checker</span><h3>Username Tool</h3><p>اختر عدد الأحرف (مثل 4)، توليد أسماء، وفحص المتاح منها مباشرة.</p></div>
-            <a href="username.html" class="btn btn-gold">استخدام الأداة</a>
+            <div><span class="tag"># nu-ke-toOl</span><h3>Nuke Tool</h3><p>إدارة وتنظيف السيرفرات بسرعة عالية.</p></div>
+            <a href="nuke.html" class="btn btn-white">استخدام الأداة</a>
         </article>
         <article class="card">
-            <div><span class="tag">Bot Token • Turbo Mode</span><h3>Nuke Tool</h3><p>تنفيذ سريع جداً عبر توكن البوت مع سجل لوجات مباشر.</p></div>
-            <a href="nuke.html" class="btn btn-cyan">استخدام الأداة</a>
+            <div><span class="tag"># cOpy-toOl</span><h3>Copy Tool</h3><p>نسخ إعدادات الرومات والرتب والصلاحيات.</p></div>
+            <a href="copy.html" class="btn btn-white">استخدام الأداة</a>
         </article>
     </section>
 </main>
@@ -82,7 +80,7 @@
         <form id="loginForm">
             <input type="password" id="adminCode" placeholder="9TR-SELVA-RAED-1000" required>
             <div id="loginErr" style="color:#fca5a5; font-size:.86rem; min-height:20px;"></div>
-            <button class="btn btn-purple" style="width:100%;">دخول إلى صفحة الأدمن</button>
+            <button class="btn btn-white" style="width:100%;">دخول إلى صفحة الأدمن</button>
         </form>
     </div>
 </div>
@@ -91,10 +89,22 @@
 <script>
     const S9 = window.S9TR;
     S9.guardAccess(false);
-    if (S9.isAdmin()) navAdmin.style.display = "inline";
-    loginBtn.addEventListener("click", () => { if (S9.isAdmin()) location.href = "admin.html"; else loginModal.classList.add("show"); });
-    closeLogin.addEventListener("click", () => loginModal.classList.remove("show"));
-    loginForm.addEventListener("submit", e => { e.preventDefault(); if (S9.loginAdmin(adminCode.value.trim())) location.href = "admin.html"; else loginErr.textContent = "الكود غير صحيح."; });
+    if (S9.isAdmin()) document.getElementById("navAdmin").style.display = "inline";
+
+    const modal = document.getElementById("loginModal");
+    document.getElementById("loginBtn").addEventListener("click", () => {
+        if (S9.isAdmin()) { location.href = "admin.html"; return; }
+        modal.classList.add("show");
+    });
+    document.getElementById("closeLogin").addEventListener("click", () => modal.classList.remove("show"));
+    document.getElementById("loginForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (S9.loginAdmin(document.getElementById("adminCode").value.trim())) {
+            location.href = "admin.html";
+        } else {
+            document.getElementById("loginErr").textContent = "الكود غير صحيح.";
+        }
+    });
 </script>
 </body>
 </html>

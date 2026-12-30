@@ -3,107 +3,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9TR | الأدوات</title>
+    <title>9TR | مركز الأدوات</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        :root { --bg:#050508; --panel:#0d1017; --panel-2:#141923; --border:#232b3b; --text:#f3f4f6; --muted:#9ca3af; --cyan:#22d3ee; --purple:#a855f7; }
+        :root { --bg:#050508; --panel:#0b0a12; --panel-2:#141122; --border:rgba(34,211,238,.32); --cyan:#22d3ee; --purple:#a855f7; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; }
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
-        body { background:var(--bg); color:var(--text); min-height:100vh; background-image:radial-gradient(circle at 50% -10%, rgba(168,85,247,.14), transparent 45%); }
-        .nav { position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); background:rgba(7,9,14,.84); border-bottom:1px solid var(--border); }
-        .nav-inner { max-width:1160px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-        .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:900; letter-spacing:2px; }
-        .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; }
-        .nav-links { display:flex; gap:18px; }
-        .nav-links a { color:var(--muted); text-decoration:none; font-weight:700; }
-        .nav-links a.active, .nav-links a:hover { color:#fff; }
-        .btn { border:none; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
-        .btn-white { background:#fff; color:#050508; }
-        .btn-dark { background:var(--panel-2); color:var(--text); border:1px solid var(--border); }
-        .container { max-width:1160px; margin:0 auto; padding:34px 20px 60px; }
-        .hero { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:30px; margin-bottom:32px; }
-        .hero img { width:115px; height:115px; border-radius:50%; object-fit:cover; box-shadow:0 0 30px rgba(168,85,247,.25); }
-        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
-        .card { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
-        .tag { direction:ltr; display:inline-block; background:var(--panel-2); border:1px solid var(--border); border-radius:999px; padding:4px 12px; font-size:.82rem; color:#cbd5e1; margin-bottom:12px; }
-        .card h3 { font-size:1.35rem; margin-bottom:8px; }
-        .card p { color:var(--muted); margin-bottom:18px; line-height:1.65; }
-        .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; padding:16px; z-index:90; }
-        .backdrop.show { display:flex; }
-        .modal { width:100%; max-width:420px; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; }
-        input { width:100%; background:#090c14; border:1px solid var(--border); color:#fff; border-radius:10px; padding:11px 12px; margin:10px 0; outline:none; }
+        body { background:var(--bg); color:var(--text); min-height:100vh; }
+        .nav { position:sticky; top:0; z-index:30; background:rgba(7,6,13,.9); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+        .nav a { color:var(--muted); text-decoration:none; font-weight:700; margin-left:14px; }
+        .nav a.active { color:var(--cyan); }
+        .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 64px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+        .card { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+        .tool-name { font-family:monospace; direction:ltr; text-align:left; font-size:1.05rem; font-weight:800; color:var(--cyan); }
+        .meta { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+        .badge { font-size:.78rem; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--panel-2); color:#e2e8f0; border:1px solid var(--border); }
+        .desc { color:var(--muted); font-size:.9rem; line-height:1.6; margin-top:8px; }
+        .btn { border:none; border-radius:10px; padding:11px 16px; font-weight:800; cursor:pointer; text-decoration:none; text-align:center; font-size:.95rem; }
+        .btn-dl { background:linear-gradient(135deg,var(--cyan),#0891b2); color:#041018; }
+        .btn-open { background:linear-gradient(135deg,var(--purple),#7e22ce); color:#fff; }
+        .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
+        .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.76); display:none; place-items:center; z-index:60; padding:16px; }
+        .modal-backdrop.open { display:grid; }
+        .modal { width:min(490px,100%); background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; }
+        .pass-box { margin-top:12px; background:#06050b; border:1px dashed var(--gold); border-radius:12px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+        .pass-box code { color:var(--gold); font-size:1.05rem; font-weight:900; direction:ltr; }
+        .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; flex-wrap:wrap; }
     </style>
 </head>
 <body>
 <nav class="nav">
-    <div class="nav-inner">
-        <a href="index.html" class="brand"><img src="9TR.png" alt="9TR"><span>9TR</span></a>
-        <div class="nav-links">
-            <a href="index.html" class="active">الأدوات</a>
-            <a href="tickets.html">التذاكر</a>
-            <a href="admin.html" id="navAdmin" style="display:none;">صفحة الأدمن</a>
-        </div>
-        <button class="btn btn-white" id="loginBtn">دخول</button>
+    <strong style="color:var(--cyan);">9TR Tools Suite</strong>
+    <div>
+        <a href="index.html" class="active">الأدوات</a>
+        <a href="username.html">Username</a>
+        <a href="tickets.html">التذاكر</a>
     </div>
 </nav>
 
-<main class="container">
-    <section class="hero">
-        <div>
-            <h1 style="font-size:2.3rem; font-weight:900;">9TR Tools</h1>
-            <p style="color:var(--muted); margin-top:6px;">صفحة الأدوات الرسمية لسيرفر 9TR.</p>
-        </div>
-        <img src="9TR.png" alt="9TR Logo">
-    </section>
+<main class="wrap">
+    <h1 style="font-size:1.8rem; font-weight:900; margin-bottom:6px;">أدوات 9TR</h1>
+    <p style="color:var(--muted); margin-bottom:22px;">تحميل حزم <code>.rar</code> عبر MediaFire مع باسورد فك الضغط <code>@9TR</code>، وأداة اليوزر نيم شغالة مباشرة في الموقع.</p>
 
-    <section class="grid">
-        <article class="card">
-            <div><span class="tag"># us·er·n·am·e-toOl</span><h3>Username Tool</h3><p>فحص وتوليد أسماء المستخدمين بسرعة.</p></div>
-            <a href="username.html" class="btn btn-white">استخدام الأداة</a>
-        </article>
-        <article class="card">
-            <div><span class="tag"># nu-ke-toOl</span><h3>Nuke Tool</h3><p>إدارة وتنظيف السيرفرات بسرعة عالية.</p></div>
-            <a href="nuke.html" class="btn btn-white">استخدام الأداة</a>
-        </article>
-        <article class="card">
-            <div><span class="tag"># cOpy-toOl</span><h3>Copy Tool</h3><p>نسخ إعدادات الرومات والرتب والصلاحيات.</p></div>
-            <a href="copy.html" class="btn btn-white">استخدام الأداة</a>
-        </article>
-    </section>
+    <section class="grid" id="toolsGrid"></section>
 </main>
 
-<div class="backdrop" id="loginModal">
+<div class="modal-backdrop" id="dlModal">
     <div class="modal">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3>دخول الأدمن</h3>
-            <button class="btn btn-dark" id="closeLogin">✕</button>
+        <h3 style="font-weight:900; margin-bottom:6px;">تأكيد تحميل الأداة</h3>
+        <p style="color:var(--muted); line-height:1.7;" id="modalText"></p>
+        <div class="pass-box">
+            <div>
+                <div style="font-size:.8rem; color:var(--muted);">باسورد فك الضغط (.rar):</div>
+                <code id="rarPass">@9TR</code>
+            </div>
+            <button type="button" class="btn btn-dark" id="copyPassBtn">نسخ الباسورد</button>
         </div>
-        <form id="loginForm">
-            <input type="password" id="adminCode" placeholder="0000-0000-0000-0000" required>
-            <div id="loginErr" style="color:#fca5a5; font-size:.86rem; min-height:20px;"></div>
-            <button class="btn btn-white" style="width:100%;">دخول إلى صفحة الأدمن</button>
-        </form>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-dark" id="cancelDlBtn">إلغاء</button>
+            <button type="button" class="btn btn-dl" id="confirmDlBtn">موافق، فتح MediaFire</button>
+        </div>
     </div>
 </div>
 
 <script src="shared-9tr.js"></script>
 <script>
-    const S9 = window.S9TR;
+    const S9 = window.S9TR || { log: () => {}, guardAccess: () => {} };
     S9.guardAccess(false);
-    if (S9.isAdmin()) document.getElementById("navAdmin").style.display = "inline";
 
-    const modal = document.getElementById("loginModal");
-    document.getElementById("loginBtn").addEventListener("click", () => {
-        if (S9.isAdmin()) { location.href = "admin.html"; return; }
-        modal.classList.add("show");
-    });
-    document.getElementById("closeLogin").addEventListener("click", () => modal.classList.remove("show"));
-    document.getElementById("loginForm").addEventListener("submit", e => {
-        e.preventDefault();
-        if (S9.loginAdmin(document.getElementById("adminCode").value.trim())) {
-            location.href = "admin.html";
-        } else {
-            document.getElementById("loginErr").textContent = "الكود غير صحيح.";
+    const RAR_PASSWORD = "@9TR";
+
+    const TOOLS = [
+        {
+            id: "copy",
+            name: "c0py-t00l",
+            type: "rar",
+            size: "43.1 MB",
+            file: "https://www.mediafire.com/file/n2yutrgvifdtpez/9TR_Cloner.rar/file",
+            desc: "أداة النسخ (9TR_Cloner.rar) عبر MediaFire."
+        },
+        {
+            id: "nuke",
+            name: "nu-ke-t00l",
+            type: "rar",
+            size: "4.2 MB",
+            file: "https://www.mediafire.com/file/ltpv5nbf1agojw7/9TR_Nuker.rar/file",
+            desc: "أداة النيوك/الصيانة (9TR_Nuker.rar) عبر MediaFire."
+        },
+        {
+            id: "bot",
+            name: "b0t-c0ntr0l",
+            type: "rar",
+            size: "41 MB",
+            file: "https://www.mediafire.com/file/jimvbkwtt0ow651/9TR_Token_Login.rar/file",
+            desc: "أداة التوكن لوج إن (9TR_Token_Login.rar) عبر MediaFire."
+        },
+        {
+            id: "renamer",
+            name: "renamer-t00l",
+            type: "rar",
+            size: "14.9 MB",
+            file: "https://www.mediafire.com/file/09pqm5nf1ki1axq/9TR_Servers_Renamer_Tool.rar/file",
+            desc: "أداة إعادة تسمية السيرفرات (9TR_Servers_Renamer_Tool.rar) عبر MediaFire."
+        },
+        {
+            id: "username",
+            name: "us•er•n•am•e-t00l",
+            type: "web",
+            url: "username.html",
+            desc: "شغالة مباشرة داخل الموقع بدون تحميل."
         }
+    ];
+
+    const grid = document.getElementById("toolsGrid");
+    let pendingTool = null;
+
+    grid.innerHTML = TOOLS.map((t, i) => `
+        <article class="card">
+            <div>
+                <div class="tool-name">${t.name}</div>
+                <div class="meta">
+                    <span class="badge">${t.type === "web" ? "Web Tool" : "RAR / MediaFire"}</span>
+                    ${t.size ? `<span class="badge">${t.size}</span>` : ""}
+                </div>
+                <p class="desc">${t.desc}</p>
+            </div>
+            ${
+                t.type === "web"
+                    ? `<a class="btn btn-open" href="${t.url}">تشغيل الأداة</a>`
+                    : `<button class="btn btn-dl" data-idx="${i}">تحميل (.rar)</button>`
+            }
+        </article>
+    `).join("");
+
+    grid.addEventListener("click", e => {
+        const btn = e.target.closest("[data-idx]");
+        if (!btn) return;
+        pendingTool = TOOLS[Number(btn.dataset.idx)];
+        modalText.textContent = `رح يفتح رابط MediaFire للأداة ${pendingTool.name} (${pendingTool.size}). بعد التحميل فك الضغط بالباسورد التالي:`;
+        copyPassBtn.textContent = "نسخ الباسورد";
+        dlModal.classList.add("open");
+    });
+
+    copyPassBtn.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(RAR_PASSWORD);
+            copyPassBtn.textContent = "تم النسخ ✓";
+        } catch {
+            copyPassBtn.textContent = RAR_PASSWORD;
+        }
+    });
+
+    cancelDlBtn.addEventListener("click", () => {
+        dlModal.classList.remove("open");
+        pendingTool = null;
+    });
+
+    confirmDlBtn.addEventListener("click", () => {
+        if (!pendingTool) return;
+        S9.log("MEDIAFIRE_DOWNLOAD", `${pendingTool.name} -> ${pendingTool.file}`);
+        window.open(pendingTool.file, "_blank", "noopener,noreferrer");
+        dlModal.classList.remove("open");
+        pendingTool = null;
     });
 </script>
 </body>

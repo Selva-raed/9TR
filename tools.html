@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9TR | مركز الأدوات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#050508; --panel:#0b0a12; --panel-2:#141122; --border:rgba(34,211,238,.32); --cyan:#22d3ee; --purple:#a855f7; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
+        body { background:var(--bg); color:var(--text); min-height:100vh; }
+        .nav { position:sticky; top:0; z-index:30; background:rgba(7,6,13,.9); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+        .nav a { color:var(--muted); text-decoration:none; font-weight:700; margin-left:14px; }
+        .nav a.active { color:var(--cyan); }
+        .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 64px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+        .card { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+        .tool-name { font-family:monospace; direction:ltr; text-align:left; font-size:1.05rem; font-weight:800; color:var(--cyan); }
+        .meta { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+        .badge { font-size:.78rem; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--panel-2); color:#e2e8f0; border:1px solid var(--border); }
+        .desc { color:var(--muted); font-size:.9rem; line-height:1.6; margin-top:8px; }
+        .btn { border:none; border-radius:10px; padding:11px 16px; font-weight:800; cursor:pointer; text-decoration:none; text-align:center; font-size:.95rem; }
+        .btn-dl { background:linear-gradient(135deg,var(--cyan),#0891b2); color:#041018; }
+        .btn-open { background:linear-gradient(135deg,var(--purple),#7e22ce); color:#fff; }
+        .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
+        .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.76); display:none; place-items:center; z-index:60; padding:16px; }
+        .modal-backdrop.open { display:grid; }
+        .modal { width:min(490px,100%); background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; }
+        .pass-box { margin-top:12px; background:#06050b; border:1px dashed var(--gold); border-radius:12px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+        .pass-box code { color:var(--gold); font-size:1.05rem; font-weight:900; direction:ltr; }
+        .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; flex-wrap:wrap; }
+    </style>
+</head>
+<body>
+<nav class="nav">
+    <strong style="color:var(--cyan);">9TR Tools Suite</strong>
+    <div>
+        <a href="index.html" class="active">الأدوات</a>
+        <a href="username.html">Username</a>
+        <a href="tickets.html">التذاكر</a>
+    </div>
+</nav>
+
+<main class="wrap">
+    <h1 style="font-size:1.8rem; font-weight:900; margin-bottom:6px;">أدوات 9TR</h1>
+    <p style="color:var(--muted); margin-bottom:22px;">تحميل حزم <code>.rar</code> عبر MediaFire مع باسورد فك الضغط <code>@9TR</code>، وأداة اليوزر نيم شغالة مباشرة في الموقع.</p>
+
+    <section class="grid" id="toolsGrid"></section>
+</main>
+
+<div class="modal-backdrop" id="dlModal">
+    <div class="modal">
+        <h3 style="font-weight:900; margin-bottom:6px;">تأكيد تحميل الأداة</h3>
+        <p style="color:var(--muted); line-height:1.7;" id="modalText"></p>
+        <div class="pass-box">
+            <div>
+                <div style="font-size:.8rem; color:var(--muted);">باسورد فك الضغط (.rar):</div>
+                <code id="rarPass">@9TR</code>
+            </div>
+            <button type="button" class="btn btn-dark" id="copyPassBtn">نسخ الباسورد</button>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-dark" id="cancelDlBtn">إلغاء</button>
+            <button type="button" class="btn btn-dl" id="confirmDlBtn">موافق، فتح MediaFire</button>
+        </div>
+    </div>
+</div>
+
+<script src="shared-9tr.js"></script>
+<script>
+    const S9 = window.S9TR || { log: () => {}, guardAccess: () => {} };
+    S9.guardAccess(false);
+
+    const RAR_PASSWORD = "@9TR";
+
+    const TOOLS = [
+        {
+            id: "copy",
+            name: "c0py-t00l",
+            type: "rar",
+            size: "43.1 MB",
+            file: "https://www.mediafire.com/file/n2yutrgvifdtpez/9TR_Cloner.rar/file",
+            desc: "أداة النسخ (9TR_Cloner.rar) عبر MediaFire."
+        },
+        {
+            id: "nuke",
+            name: "nu-ke-t00l",
+            type: "rar",
+            size: "4.2 MB",
+            file: "https://www.mediafire.com/file/ltpv5nbf1agojw7/9TR_Nuker.rar/file",
+            desc: "أداة النيوك/الصيانة (9TR_Nuker.rar) عبر MediaFire."
+        },
+        {
+            id: "bot",
+            name: "b0t-c0ntr0l",
+            type: "rar",
+            size: "41 MB",
+            file: "https://www.mediafire.com/file/jimvbkwtt0ow651/9TR_Token_Login.rar/file",
+            desc: "أداة التوكن لوج إن (9TR_Token_Login.rar) عبر MediaFire."
+        },
+        {
+            id: "renamer",
+            name: "renamer-t00l",
+            type: "rar",
+            size: "14.9 MB",
+            file: "https://www.mediafire.com/file/09pqm5nf1ki1axq/9TR_Servers_Renamer_Tool.rar/file",
+            desc: "أداة إعادة تسمية السيرفرات (9TR_Servers_Renamer_Tool.rar) عبر MediaFire."
+        },
+        {
+            id: "username",
+            name: "us•er•n•am•e-t00l",
+            type: "web",
+            url: "username.html",
+            desc: "شغالة مباشرة داخل الموقع بدون تحميل."
+        }
+    ];
+
+    const grid = document.getElementById("toolsGrid");
+    let pendingTool = null;
+
+    grid.innerHTML = TOOLS.map((t, i) => `
+        <article class="card">
+            <div>
+                <div class="tool-name">${t.name}</div>
+                <div class="meta">
+                    <span class="badge">${t.type === "web" ? "Web Tool" : "RAR / MediaFire"}</span>
+                    ${t.size ? `<span class="badge">${t.size}</span>` : ""}
+                </div>
+                <p class="desc">${t.desc}</p>
+            </div>
+            ${
+                t.type === "web"
+                    ? `<a class="btn btn-open" href="${t.url}">تشغيل الأداة</a>`
+                    : `<button class="btn btn-dl" data-idx="${i}">تحميل (.rar)</button>`
+            }
+        </article>
+    `).join("");
+
+    grid.addEventListener("click", e => {
+        const btn = e.target.closest("[data-idx]");
+        if (!btn) return;
+        pendingTool = TOOLS[Number(btn.dataset.idx)];
+        modalText.textContent = `رح يفتح رابط MediaFire للأداة ${pendingTool.name} (${pendingTool.size}). بعد التحميل فك الضغط بالباسورد التالي:`;
+        copyPassBtn.textContent = "نسخ الباسورد";
+        dlModal.classList.add("open");
+    });
+
+    copyPassBtn.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(RAR_PASSWORD);
+            copyPassBtn.textContent = "تم النسخ ✓";
+        } catch {
+            copyPassBtn.textContent = RAR_PASSWORD;
+        }
+    });
+
+    cancelDlBtn.addEventListener("click", () => {
+        dlModal.classList.remove("open");
+        pendingTool = null;
+    });
+
+    confirmDlBtn.addEventListener("click", () => {
+        if (!pendingTool) return;
+        S9.log("MEDIAFIRE_DOWNLOAD", `${pendingTool.name} -> ${pendingTool.file}`);
+        window.open(pendingTool.file, "_blank", "noopener,noreferrer");
+        dlModal.classList.remove("open");
+        pendingTool = null;
+    });
+</script>
+</body>
+</html>
